@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: ttt-backend
+  config:
+    import:
+      - optional:classpath:local-overrides.yaml
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ttt}
+    username: ${DATABASE_USERNAME:ttt}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+  cache:
+    cache-names: roster, events
+    caffeine:
+      spec: maximumSize=100,expireAfterWrite=5m,recordStats
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 15s
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+ttt:
+  member-sync:
+    enabled: ${MEMBER_SYNC_ENABLED:true}
+    initial-delay: PT10S
+    interval: PT15M
+  authentik:
+    base-url: ${AUTHENTIK_BASE_URL:}
+    api-token: ${AUTHENTIK_BEARER_TOKEN:}
+    rank-groups:
+      offizier: 15596018-e696-4b0a-9940-d2126ddaf100
+      unteroffizier: c57dac86-5452-4464-91f3-462a3cde9437
+      veteran: 27d9591f-e008-42d0-b571-f9e5b1febea0
+      soldat: 0f65053d-0389-4e73-a91c-bbf6083412e2
+      rekrut: 5e61c667-3b3b-4e17-83bc-d8030dbc56f6
+      gast: ee5e6494-7785-46a5-aa41-9f4bc7d9e48f
+  slotbot:
+    base-url: ${SLOTBOT_BASE_URL:}
+    api-token: ${SLOTBOT_API_TOKEN:}
+    user-agent: ttt-backend (+https://tacticalteam.de)
+    event-url-template: ${SLOTBOT_EVENT_URL_TEMPLATE:}
+    zone-id: Europe/Berlin
