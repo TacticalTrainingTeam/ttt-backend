@@ -18,6 +18,8 @@ public class SecurityConfiguration {
                     "/api/v1/members",
                     "/api/v1/members/stats",
                     "/api/v1/events/upcoming",
+                    "/squadxml/**",
+                    "/squadxml_tvt/**",
                     "/actuator/health/**")
                 .permitAll()
                 .requestMatchers("/error")

@@ -19,7 +19,7 @@ spring:
       hibernate:
         default_batch_fetch_size: 50
   cache:
-    cache-names: roster, events
+    cache-names: roster, events, squad
     caffeine:
       spec: maximumSize=100,expireAfterWrite=5m,recordStats
   http:

@@ -1,9 +1,11 @@
 package de.tacticalteam.ttt_backend;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -21,7 +23,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.client.RestClientException;
 
 import de.tacticalteam.ttt_backend.domain.model.Event;
+import de.tacticalteam.ttt_backend.domain.model.Rank;
+import de.tacticalteam.ttt_backend.domain.model.SquadMember;
 import de.tacticalteam.ttt_backend.domain.port.out.EventOutPort;
+import de.tacticalteam.ttt_backend.domain.port.out.SquadDirectoryOutPort;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -33,6 +38,9 @@ class ApiIntegrationTest {
 
     @MockitoBean
     private EventOutPort eventOutPort;
+
+    @MockitoBean
+    private SquadDirectoryOutPort squadDirectory;
 
     @Test
     void membersReturnsActiveMembersOrderedByRank() throws Exception {
@@ -96,6 +104,37 @@ class ApiIntegrationTest {
         mockMvc.perform(get("/api/v1/events/upcoming"))
             .andExpect(status().isBadGateway())
             .andExpect(jsonPath("$.detail").value("Upstream service unavailable"));
+    }
+
+    @Test
+    void squadXmlListsSquadRanksWithAndWithoutTag() throws Exception {
+        given(squadDirectory.fetchSquadMembers()).willReturn(List.of(
+            new SquadMember("76561190000000001", "Jäger", Rank.VETERAN),
+            new SquadMember("76561190000000002", "Neuling", Rank.REKRUT)));
+        var member = "<email>N/A</email><icq>N/A</icq><remark>Veteran</remark></member>";
+
+        mockMvc.perform(get("/squadxml/squad.xml"))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType("application/xml;charset=UTF-8"))
+            .andExpect(content().string("<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE squad SYSTEM \"squad.dtd\">"
+                + "<squad nick=\"TTT\"><name>Tactical Training Team</name><email>kontakt@tacticalteam.de</email>"
+                + "<web>tacticalteam.de</web><picture>logo.paa</picture><title>Tactical Training Team</title>"
+                + "<member id=\"76561190000000001\" nick=\"Jäger\"><name>Jäger</name>" + member
+                + "<member id=\"76561190000000001\" nick=\"[TTT] Jäger\"><name>[TTT] Jäger</name>" + member
+                + "</squad>"));
+        mockMvc.perform(get("/squadxml_tvt/squad.xml"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("<picture>logo_subdued.paa</picture>")));
+    }
+
+    @Test
+    void squadXmlFilesArePublic() throws Exception {
+        mockMvc.perform(get("/squadxml/logo.paa"))
+            .andExpect(status().isOk());
+        mockMvc.perform(get("/squadxml/squad.dtd"))
+            .andExpect(status().isOk());
+        mockMvc.perform(get("/squadxml_tvt/logo_subdued.paa"))
+            .andExpect(status().isOk());
     }
 
     @Test

@@ -18,6 +18,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 
 import de.tacticalteam.ttt_backend.configuration.AuthentikProperties;
 import de.tacticalteam.ttt_backend.domain.model.Rank;
+import de.tacticalteam.ttt_backend.domain.model.SquadMember;
 
 @RestClientTest(components = AuthentikAdapter.class, properties = {
     "ttt.member-sync.enabled=true",
@@ -72,6 +73,36 @@ class AuthentikAdapterTest {
         assertThat(members.get(1).name()).isEqualTo("Bravo Anzeigename");
         assertThat(members.get(1).rank()).isEqualTo(Rank.SOLDAT);
         assertThat(members.get(1).avatar()).isNull();
+        server.verify();
+    }
+
+    @Test
+    void fetchesSquadMembersWithSteamIdAndArma3Name() {
+        server.expect(requestTo(startsWith("https://auth.example.test/api/v3/sources/user_connections/all/")))
+            .andExpect(queryParam("source__slug", "steam"))
+            .andExpect(queryParam("page", "1"))
+            .andRespond(withSuccess("""
+                {"pagination": {"next": 0}, "results": [
+                  {"pk": 1, "user": 10, "identifier": "https://steamcommunity.com/openid/id/76561190000000001"},
+                  {"pk": 2, "user": 11, "identifier": "https://steamcommunity.com/openid/id/76561190000000002"},
+                  {"pk": 3, "user": 12, "identifier": "not-a-steam-id"}
+                ]}
+                """, MediaType.APPLICATION_JSON));
+        server.expect(requestTo(startsWith("https://auth.example.test/api/v3/core/users/")))
+            .andRespond(withSuccess("""
+                {"pagination": {"next": 0}, "results": [
+                  {"pk": 10, "uuid": "u-1", "name": "Alpha", "groups": ["11111111-1111-1111-1111-111111111111"],
+                   "attributes": {"ttt": {"arma3name": "Alpha Arma"}}},
+                  {"pk": 11, "uuid": "u-2", "name": "Bravo", "groups": ["22222222-2222-2222-2222-222222222222"],
+                   "attributes": {"ttt": {"arma3name": " "}}},
+                  {"pk": 12, "uuid": "u-3", "name": "Charlie", "groups": ["22222222-2222-2222-2222-222222222222"], "attributes": {}},
+                  {"pk": 13, "uuid": "u-4", "name": "Delta", "groups": ["22222222-2222-2222-2222-222222222222"], "attributes": {}}
+                ]}
+                """, MediaType.APPLICATION_JSON));
+
+        assertThat(adapter.fetchSquadMembers()).containsExactly(
+            new SquadMember("76561190000000001", "Alpha Arma", Rank.OFFIZIER),
+            new SquadMember("76561190000000002", "Bravo", Rank.SOLDAT));
         server.verify();
     }
 
