@@ -14,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import de.tacticalteam.ttt_backend.domain.model.DirectoryMember;
+import de.tacticalteam.ttt_backend.domain.model.Medal;
 import de.tacticalteam.ttt_backend.domain.model.Member;
 import de.tacticalteam.ttt_backend.domain.model.Rank;
 
@@ -47,5 +48,22 @@ class MemberPersistenceAdapterTest {
         var charlie = adapter.loadRoster().members().getFirst();
 
         assertThat(charlie.abteilungen()).extracting(a -> a.name()).containsExactly("Technik");
+    }
+
+    @Test
+    void synchronizeAssignsGroupMedalsAndKeepsManualOnes() {
+        var medalOfHonor = UUID.fromString("ac29af9a-7d78-4040-aa37-a59f9b97d397");
+
+        adapter.synchronize(List.of(new DirectoryMember("local-1", "Alpha", Rank.OFFIZIER, null, null, Set.of(medalOfHonor))));
+
+        assertThat(adapter.loadRoster().members().getFirst().medals())
+            .extracting(Medal::name)
+            .containsExactly("Ehrenmedaille", "Medal of Honor", "Trainingsband Gold");
+
+        adapter.synchronize(List.of(new DirectoryMember("local-1", "Alpha", Rank.OFFIZIER, null, null, Set.of())));
+
+        assertThat(adapter.loadRoster().members().getFirst().medals())
+            .extracting(Medal::name)
+            .containsExactly("Ehrenmedaille", "Trainingsband Gold");
     }
 }

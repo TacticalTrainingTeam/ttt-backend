@@ -3,9 +3,13 @@ package de.tacticalteam.ttt_backend.adapter.out.persistence;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -36,6 +40,7 @@ class MemberPersistenceAdapter implements MemberStoreOutPort {
 
     private final MemberRepository memberRepository;
     private final AbteilungRepository abteilungRepository;
+    private final MedalRepository medalRepository;
     private final Clock clock;
 
     @Override
@@ -59,6 +64,13 @@ class MemberPersistenceAdapter implements MemberStoreOutPort {
         var abteilungenByGroup = abteilungRepository.findAll()
             .stream()
             .collect(Collectors.toMap(AbteilungEntity::getAuthentikGroupId, Function.identity()));
+        var medalsByGroup = new HashMap<UUID, MedalEntity>();
+        medalRepository.findAll().forEach(medal -> {
+            var groupId = medal.getAuthentikGroupId();
+            if (groupId != null) {
+                medalsByGroup.put(groupId, medal);
+            }
+        });
         var synced = new HashSet<String>();
 
         for (var directoryMember : directoryMembers) {
@@ -73,13 +85,13 @@ class MemberPersistenceAdapter implements MemberStoreOutPort {
             entity.setMemberSince(directoryMember.memberSince());
             entity.setActive(true);
             entity.setLastSyncedAt(now);
-            var abteilungen = directoryMember.groupIds()
-                .stream()
-                .map(abteilungenByGroup::get)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
+            var abteilungen = forGroups(directoryMember.groupIds(), abteilungenByGroup);
             entity.getAbteilungen().retainAll(abteilungen);
             entity.getAbteilungen().addAll(abteilungen);
+            // medals without an Authentik group are maintained in the database and stay as they are
+            var groupMedals = forGroups(directoryMember.groupIds(), medalsByGroup);
+            entity.getMedals().removeIf(medal -> medal.getAuthentikGroupId() != null && !groupMedals.contains(medal));
+            entity.getMedals().addAll(groupMedals);
             synced.add(directoryMember.externalId());
         }
 
@@ -89,6 +101,13 @@ class MemberPersistenceAdapter implements MemberStoreOutPort {
             .forEach(entity -> entity.setActive(false));
 
         memberRepository.saveAll(existing.values());
+    }
+
+    private static <T> Set<T> forGroups(Set<UUID> groupIds, Map<UUID, T> byGroup) {
+        return groupIds.stream()
+            .map(byGroup::get)
+            .filter(Objects::nonNull)
+            .collect(Collectors.toSet());
     }
 
     private static Member toDomain(MemberEntity entity) {

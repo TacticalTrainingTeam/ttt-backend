@@ -17,9 +17,10 @@ Public and read-only. Every other request gets `403`.
 
 ## Data
 
-- **Members** are synced from Authentik every 15 minutes: rank from the rank groups, Abteilungen from the groups in `V2__abteilungen.sql`. Of the Authentik profile, the website API publishes only display name, avatar and join date.
-- **Medals and campaign ribbons** are maintained in the database.
+- **Members** are synced from Authentik every 15 minutes: rank from the rank groups, Abteilungen from the groups in `V1__init.sql`. Of the Authentik profile, the website API publishes only display name, avatar and join date.
+- **Medals** come from Authentik groups (`V1__init.sql`) or, like **campaign ribbons**, are maintained in the database.
 - **squad.xml** lists active Soldat to Offizier with a Steam account linked in Authentik, under their Arma 3 name or display name.
+- **Funktionen** (Trainer, Missionsbauer) are prepared in `V1__init.sql` but not synced yet.
 - **Events** come from the [Slotbot API](https://slotbot.de/backend/swagger-ui/index.html).
 
 ## Configuration

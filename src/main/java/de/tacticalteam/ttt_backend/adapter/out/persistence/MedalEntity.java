@@ -2,6 +2,8 @@ package de.tacticalteam.ttt_backend.adapter.out.persistence;
 
 import java.util.UUID;
 
+import org.jspecify.annotations.Nullable;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -21,4 +23,6 @@ class MedalEntity {
 
     @Column(name = "is_ribbon")
     private boolean ribbon;
+
+    private @Nullable UUID authentikGroupId;
 }
