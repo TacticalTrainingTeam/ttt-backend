@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.domain.model.users;
+package de.tacticalteam.backend.domain.model.user;
 
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -8,9 +8,6 @@ import java.util.UUID;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import de.tacticalteam.backend.domain.model.roles.Role;
-import de.tacticalteam.backend.domain.model.roles.RoleType;
-
 @NullMarked
 public record User(UUID id,
                    String name,
@@ -19,7 +16,8 @@ public record User(UUID id,
                    @Nullable String avatarUrl,
                    @Nullable LocalDate memberSince,
                    @Nullable String discordId,
-                   @Nullable String steamId) {
+                   @Nullable String steamId,
+                   @Nullable String arma3Name) {
 
     @Nullable
     public Role rank() {

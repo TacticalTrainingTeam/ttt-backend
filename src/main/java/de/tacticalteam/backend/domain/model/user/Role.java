@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.domain.model.roles;
+package de.tacticalteam.backend.domain.model.user;
 
 import java.util.Set;
 import java.util.UUID;
