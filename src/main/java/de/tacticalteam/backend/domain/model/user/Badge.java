@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.domain.model.users;
+package de.tacticalteam.backend.domain.model.user;
 
 import java.util.UUID;
 

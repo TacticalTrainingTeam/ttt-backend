@@ -18,6 +18,12 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  http:
+    serviceclient:
+      authentik:
+        base-url: ${AUTHENTIK_BASE_URL}
+        default-header:
+          Authorization: Bearer ${AUTHENTIK_API_TOKEN}
 
 management:
   server:

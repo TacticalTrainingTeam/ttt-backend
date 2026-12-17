@@ -1,0 +1,43 @@
+CREATE TABLE roles
+(
+    id              UUID    NOT NULL PRIMARY KEY,
+    code            VARCHAR NOT NULL,
+    type            VARCHAR NOT NULL,
+    name            VARCHAR NOT NULL,
+    description     VARCHAR,
+    image_reference VARCHAR
+);
+
+CREATE TABLE badges
+(
+    id              UUID    NOT NULL PRIMARY KEY,
+    name            VARCHAR NOT NULL,
+    description     VARCHAR,
+    image_reference VARCHAR,
+    weight          INTEGER NOT NULL
+);
+
+CREATE TABLE users
+(
+    id           UUID    NOT NULL PRIMARY KEY,
+    name         VARCHAR NOT NULL,
+    avatar_url   VARCHAR,
+    member_since DATE,
+    discord_id   VARCHAR,
+    steam_id     VARCHAR,
+    arma3_name   VARCHAR
+);
+
+CREATE TABLE user_roles
+(
+    user_id UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    role_id UUID NOT NULL REFERENCES roles (id),
+    PRIMARY KEY (user_id, role_id)
+);
+
+CREATE TABLE user_badges
+(
+    user_id  UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    badge_id UUID NOT NULL REFERENCES badges (id),
+    PRIMARY KEY (user_id, badge_id)
+);
