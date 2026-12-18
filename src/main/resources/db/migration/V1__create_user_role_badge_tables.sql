@@ -1,7 +1,7 @@
 CREATE TABLE roles
 (
     id              UUID    NOT NULL PRIMARY KEY,
-    code            VARCHAR NOT NULL,
+    code            VARCHAR NOT NULL UNIQUE,
     type            VARCHAR NOT NULL,
     name            VARCHAR NOT NULL,
     description     VARCHAR,
@@ -30,13 +30,13 @@ CREATE TABLE users
 CREATE TABLE user_roles
 (
     user_id UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-    role_id UUID NOT NULL REFERENCES roles (id),
+    role_id UUID NOT NULL REFERENCES roles (id) ON DELETE CASCADE,
     PRIMARY KEY (user_id, role_id)
 );
 
 CREATE TABLE user_badges
 (
     user_id  UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-    badge_id UUID NOT NULL REFERENCES badges (id),
+    badge_id UUID NOT NULL REFERENCES badges (id) ON DELETE CASCADE,
     PRIMARY KEY (user_id, badge_id)
 );
