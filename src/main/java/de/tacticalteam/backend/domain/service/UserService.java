@@ -5,24 +5,24 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import de.tacticalteam.backend.domain.model.user.User;
+import de.tacticalteam.backend.domain.port.in.UserInPort;
 import de.tacticalteam.backend.domain.port.out.UserPersistencePort;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UserService implements UserInPort {
 
     private final UserPersistencePort userPersistencePort;
 
-    public List<User> getUsersWithRank() {
-        return userPersistencePort.getAllUsersWithRoles()
+    public List<User> getUsers(boolean includeUsersWithoutRoles) {
+        return userPersistencePort.getUsers(includeUsersWithoutRoles)
             .stream()
-            .filter(User::hasRank)
             .toList();
     }
 
     public List<User> getMembers() {
-        return userPersistencePort.getAllUsersWithRoles()
+        return userPersistencePort.getUsers(false)
             .stream()
             .filter(User::isMember)
             .toList();

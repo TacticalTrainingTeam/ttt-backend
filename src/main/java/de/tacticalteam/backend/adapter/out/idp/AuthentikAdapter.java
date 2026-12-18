@@ -51,8 +51,8 @@ public class AuthentikAdapter implements IdpPort {
         return userPksAndUserDto.values()
             .stream()
             .map(userDto -> {
-                var user = mapper.toDomain(userDto, userUuidsAndSteamIds.get(userDto.getUuid()));
-                var roleIds = Optional.ofNullable(userDto.getGroups())
+                var user = mapper.toDomain(userDto, userUuidsAndSteamIds.get(userDto.uuid()));
+                var roleIds = Optional.ofNullable(userDto.groups())
                     .orElse(List.of());
                 return Map.entry(user, roleIds);
             })
@@ -97,10 +97,10 @@ public class AuthentikAdapter implements IdpPort {
             Objects.requireNonNull(response.getBody());
 
             var body = response.getBody();
-            page = body.getPagination()
-                .getNext();
-            body.getResults()
-                .forEach(user -> users.put(user.getPk(), user));
+            page = body.pagination()
+                .next();
+            body.results()
+                .forEach(user -> users.put(user.pk(), user));
         } while (!page.equals(BigDecimal.ZERO));
         return users;
     }
@@ -114,20 +114,20 @@ public class AuthentikAdapter implements IdpPort {
             log.debug("Fetched page {} of UserSourceConnections, UserSourceConnections object: {}", page, userConnectionsPage);
             Objects.requireNonNull(userConnectionsPage.getBody());
             page = userConnectionsPage.getBody()
-                .getPagination()
-                .getNext();
+                .pagination()
+                .next();
             userConnections.addAll(userConnectionsPage.getBody()
-                .getResults());
+                .results());
         } while (!page.equals(BigDecimal.ZERO));
 
         var userUuidAndSteamId = new HashMap<UUID, String>();
         for (var userConnection : userConnections) {
-            var steamOpenId = userConnection.getIdentifier();
+            var steamOpenId = userConnection.identifier();
             var matcher = STEAM_OPEN_ID.matcher(steamOpenId);
             if (matcher.matches()) {
                 var steamId = matcher.group(1);
-                var userId = users.get(userConnection.getUser())
-                    .getUuid();
+                var userId = users.get(userConnection.user())
+                    .uuid();
                 userUuidAndSteamId.put(userId, steamId);
             }
         }
@@ -153,10 +153,10 @@ public class AuthentikAdapter implements IdpPort {
                 null);
             Objects.requireNonNull(response.getBody());
             page = response.getBody()
-                .getPagination()
-                .getNext();
+                .pagination()
+                .next();
             groups.addAll(response.getBody()
-                .getResults());
+                .results());
         } while (!page.equals(BigDecimal.ZERO));
         return groups;
     }

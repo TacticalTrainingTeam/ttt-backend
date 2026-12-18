@@ -2,11 +2,8 @@ package de.tacticalteam.backend.adapter.out.persistence.jpa.entities;
 
 import java.util.UUID;
 
-import de.tacticalteam.backend.domain.model.badge.BadgeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -24,9 +21,8 @@ public class BadgeEntity {
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
-    private BadgeType type;
+    private String type;
 
     @Column(name = "name", nullable = false)
     private String name;

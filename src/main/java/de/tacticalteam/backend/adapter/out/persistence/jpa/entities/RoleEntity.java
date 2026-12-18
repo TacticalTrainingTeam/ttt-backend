@@ -28,13 +28,11 @@ public class RoleEntity {
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "code", nullable = false)
-    private RoleCode code;
+    private String code;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
-    private RoleType type;
+    private String type;
 
     @Column(name = "name", nullable = false)
     private String name;

@@ -12,8 +12,8 @@ CREATE TABLE badges
 (
     id              UUID    NOT NULL PRIMARY KEY,
     type            VARCHAR NOT NULL,
-    weight          INTEGER NOT NULL,
     name            VARCHAR NOT NULL,
+    weight          INTEGER NOT NULL,
     description     VARCHAR,
     image_reference VARCHAR
 );
