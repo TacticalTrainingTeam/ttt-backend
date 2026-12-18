@@ -24,8 +24,11 @@ public class RolePersistenceAdapter implements RolePersistencePort {
     }
 
     @Override
-    public void saveAll(List<Role> roles) {
-        roleRepository.saveAll(roleMapper.toEntity(roles));
+    public void syncFromIdp(List<Role> roles) {
+        roles.forEach(role -> roleRepository.upsertFromIdp(role.id(),
+            role.code().name(),
+            role.type().name(),
+            role.name()));
     }
 
     @Override
