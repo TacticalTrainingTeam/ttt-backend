@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 import de.tacticalteam.backend.adapter.out.persistence.jpa.RoleRepository;
 import de.tacticalteam.backend.adapter.out.persistence.jpa.mapping.RoleMapper;
-import de.tacticalteam.backend.domain.model.user.Role;
+import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.port.out.RolePersistencePort;
 import lombok.RequiredArgsConstructor;
 

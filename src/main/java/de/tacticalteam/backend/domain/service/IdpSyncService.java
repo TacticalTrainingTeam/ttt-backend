@@ -6,7 +6,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.tacticalteam.backend.domain.model.user.Role;
+import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.port.out.IdpPort;
 import de.tacticalteam.backend.domain.port.out.RolePersistencePort;
 import de.tacticalteam.backend.domain.port.out.UserPersistencePort;

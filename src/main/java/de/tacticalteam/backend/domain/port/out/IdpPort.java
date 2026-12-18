@@ -6,7 +6,7 @@ import java.util.UUID;
 
 import org.jspecify.annotations.NonNull;
 
-import de.tacticalteam.backend.domain.model.user.Role;
+import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.user.User;
 
 public interface IdpPort {

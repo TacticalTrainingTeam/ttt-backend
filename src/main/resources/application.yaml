@@ -32,3 +32,9 @@ management:
     health:
       probes:
         add-additional-paths: true
+
+springdoc:
+  swagger-ui:
+    urls:
+      - url: /contracts/squadxml.openapi.yaml
+        name: SquadXML

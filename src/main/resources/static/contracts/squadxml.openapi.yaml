@@ -1,0 +1,32 @@
+openapi: 3.1.0
+info:
+  title: TTT SquadXML
+  version: v0
+servers:
+  - url: /
+    description: Relative to current host
+paths:
+  /squadxml_tvt/squad.xml:
+    get:
+      tags:
+        - squad-xml
+      operationId: tvtSquadXml
+      responses:
+        "200":
+          description: OK
+          content:
+            application/xml:
+              schema:
+                type: string
+  /squadxml/squad.xml:
+    get:
+      tags:
+        - squad-xml
+      operationId: squadXml
+      responses:
+        "200":
+          description: OK
+          content:
+            application/xml:
+              schema:
+                type: string

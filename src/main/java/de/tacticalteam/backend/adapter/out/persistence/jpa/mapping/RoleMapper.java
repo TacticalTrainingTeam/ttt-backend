@@ -5,7 +5,7 @@ import java.util.List;
 import org.mapstruct.Mapper;
 
 import de.tacticalteam.backend.adapter.out.persistence.jpa.entities.RoleEntity;
-import de.tacticalteam.backend.domain.model.user.Role;
+import de.tacticalteam.backend.domain.model.role.Role;
 
 @Mapper
 public interface RoleMapper {

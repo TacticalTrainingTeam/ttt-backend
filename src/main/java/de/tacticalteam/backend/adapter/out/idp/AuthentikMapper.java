@@ -13,9 +13,9 @@ import org.mapstruct.Named;
 
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.GroupDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserDto;
-import de.tacticalteam.backend.domain.model.user.Role;
-import de.tacticalteam.backend.domain.model.user.RoleCode;
-import de.tacticalteam.backend.domain.model.user.RoleType;
+import de.tacticalteam.backend.domain.model.role.Role;
+import de.tacticalteam.backend.domain.model.role.RoleCode;
+import de.tacticalteam.backend.domain.model.role.RoleType;
 import de.tacticalteam.backend.domain.model.user.User;
 
 @Mapper
