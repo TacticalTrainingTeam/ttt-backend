@@ -16,8 +16,10 @@ import org.springframework.stereotype.Component;
 
 import de.tacticalteam.backend.adapter.out.idp.authentik.api.CoreApi;
 import de.tacticalteam.backend.adapter.out.idp.authentik.api.SourcesApi;
+import de.tacticalteam.backend.adapter.out.idp.authentik.model.GroupDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserSourceConnectionDto;
+import de.tacticalteam.backend.domain.model.user.Role;
 import de.tacticalteam.backend.domain.model.user.User;
 import de.tacticalteam.backend.domain.port.out.IdpPort;
 import lombok.RequiredArgsConstructor;
@@ -36,22 +38,28 @@ public class AuthentikAdapter implements IdpPort {
     private final AuthentikMapper mapper;
 
     @Override
-    public @NonNull Map<User, List<UUID>> fetchUsersAndRoleIds() {
-        var userPksAndUserDto = fetchUsersInternal();
+    public @NonNull List<Role> getRoles() {
+        var idpGroups = fetchGroups();
+        return mapper.toDomain(idpGroups);
+    }
+
+    @Override
+    public @NonNull Map<User, List<UUID>> getUsersAndRoleIds() {
+        var userPksAndUserDto = fetchUsers();
         var userUuidsAndSteamIds = fetchSteamIds(userPksAndUserDto);
 
         return userPksAndUserDto.values()
             .stream()
             .map(userDto -> {
                 var user = mapper.toDomain(userDto, userUuidsAndSteamIds.get(userDto.getUuid()));
-                var roleIds = Optional.ofNullable(userDto.getRoles())
+                var roleIds = Optional.ofNullable(userDto.getGroups())
                     .orElse(List.of());
                 return Map.entry(user, roleIds);
             })
             .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
-    private Map<Integer, UserDto> fetchUsersInternal() {
+    private Map<Integer, UserDto> fetchUsers() {
         var users = new HashMap<Integer, UserDto>();
         var page = BigDecimal.ONE;
         do {
@@ -124,5 +132,32 @@ public class AuthentikAdapter implements IdpPort {
             }
         }
         return userUuidAndSteamId;
+    }
+
+    private List<GroupDto> fetchGroups() {
+        var groups = new ArrayList<GroupDto>();
+        var page = BigDecimal.ONE;
+        do {
+            var response = coreApi.coreGroupsList(null,
+                false,
+                false,
+                false,
+                false,
+                null,
+                null,
+                null,
+                null,
+                null,
+                page.intValue(),
+                null,
+                null);
+            Objects.requireNonNull(response.getBody());
+            page = response.getBody()
+                .getPagination()
+                .getNext();
+            groups.addAll(response.getBody()
+                .getResults());
+        } while (!page.equals(BigDecimal.ZERO));
+        return groups;
     }
 }

@@ -1,12 +1,14 @@
 package de.tacticalteam.backend.domain.service;
 
+import java.util.concurrent.TimeUnit;
+
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import de.tacticalteam.backend.domain.port.out.IdpPort;
 import de.tacticalteam.backend.domain.port.out.RolePersistencePort;
 import de.tacticalteam.backend.domain.port.out.UserPersistencePort;
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -19,17 +21,24 @@ public class IdpSyncService {
     private final RolePersistencePort rolePersistencePort;
     private final UserPersistencePort userPersistencePort;
 
-    @PostConstruct
+    @Scheduled(fixedRate = 600, initialDelay = 10, timeUnit = TimeUnit.SECONDS)
     @Transactional
-    void syncUsersWithIdp() {
-        log.info("Starting synchronization of IDP users");
+    void syncRolesAndUsersWithIdp() {
+        log.info("Starting synchronization of IDP roles and users");
         try {
-            var idpUsers = idpPort.fetchUsersAndRoleIds();
-            var roles = rolePersistencePort.findAll();
+            var idpUsers = idpPort.getUsersAndRoleIds();
+            var idpRoles = idpPort.getRoles();
+            var rolesToDelete = rolePersistencePort.findAll()
+                .stream()
+                .filter(role -> !idpRoles.contains(role))
+                .toList();
+            rolePersistencePort.saveAll(idpRoles);
+            rolePersistencePort.deleteAll(rolesToDelete);
+
             var users = idpUsers.entrySet()
                 .stream()
                 .map(entry -> {
-                    var resultingRoles = roles.stream()
+                    var resultingRoles = idpRoles.stream()
                         .filter(role -> entry.getValue()
                             .contains(role.id()))
                         .toList();
@@ -38,9 +47,9 @@ public class IdpSyncService {
                 })
                 .toList();
             userPersistencePort.saveAll(users);
-            log.info("Finished synchronization of IDP users");
+            log.info("Finished synchronization of IDP roles and users");
         } catch (Exception e) {
-            log.error("Error during synchronization of IDP users", e);
+            log.error("Error during synchronization of IDP roles and users", e);
         }
     }
 }

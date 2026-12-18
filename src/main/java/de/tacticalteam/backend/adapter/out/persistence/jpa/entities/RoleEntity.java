@@ -2,6 +2,8 @@ package de.tacticalteam.backend.adapter.out.persistence.jpa.entities;
 
 import java.util.UUID;
 
+import org.hibernate.annotations.DynamicUpdate;
+
 import de.tacticalteam.backend.domain.model.user.RoleCode;
 import de.tacticalteam.backend.domain.model.user.RoleType;
 import jakarta.persistence.Column;
@@ -21,6 +23,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@DynamicUpdate
 public class RoleEntity {
 
     @Id

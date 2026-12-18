@@ -9,4 +9,8 @@ import de.tacticalteam.backend.domain.model.user.Role;
 public interface RolePersistencePort {
 
     @NonNull List<Role> findAll();
+
+    void saveAll(List<Role> roles);
+
+    void deleteAll(List<Role> roles);
 }
