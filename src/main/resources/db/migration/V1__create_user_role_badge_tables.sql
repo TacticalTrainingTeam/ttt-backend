@@ -23,7 +23,6 @@ CREATE TABLE users
     name         VARCHAR NOT NULL,
     avatar_url   VARCHAR,
     member_since DATE,
-    discord_id   VARCHAR,
     steam_id     VARCHAR,
     arma3_name   VARCHAR
 );
