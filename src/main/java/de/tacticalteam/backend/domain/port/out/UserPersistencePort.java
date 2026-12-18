@@ -1,9 +1,11 @@
 package de.tacticalteam.backend.domain.port.out;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import de.tacticalteam.backend.domain.model.user.User;
 
 public interface UserPersistencePort {
-    void syncFromIdp(List<User> users);
+    void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds);
 }
