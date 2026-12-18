@@ -1,9 +1,13 @@
-package de.tacticalteam.backend.adapter.out.user.jpa.entities;
+package de.tacticalteam.backend.adapter.out.persistence.jpa.entities;
 
 import java.util.UUID;
 
+import de.tacticalteam.backend.domain.model.user.RoleCode;
+import de.tacticalteam.backend.domain.model.user.RoleType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,16 +17,23 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "badges")
+@Table(name = "roles")
 @Getter
 @Setter
 @NoArgsConstructor
-public class BadgeEntity {
+public class RoleEntity {
 
     @Id
     @Column(name = "id", nullable = false, updatable = false)
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "code", nullable = false)
+    private RoleCode code;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private RoleType type;
 
     @Column(name = "name", nullable = false)
     private String name;
@@ -32,8 +43,5 @@ public class BadgeEntity {
 
     @Column(name = "image_reference")
     private String imageReference;
-
-    @Column(name = "weight", nullable = false)
-    private int weight;
 
 }

@@ -8,14 +8,15 @@ import java.util.UUID;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import lombok.With;
+
 @NullMarked
 public record User(UUID id,
                    String name,
-                   List<Role> roles,
+                   @With List<Role> roles,
                    List<Badge> badges,
                    @Nullable String avatarUrl,
                    @Nullable LocalDate memberSince,
-                   @Nullable String discordId,
                    @Nullable String steamId,
                    @Nullable String arma3Name) {
 
