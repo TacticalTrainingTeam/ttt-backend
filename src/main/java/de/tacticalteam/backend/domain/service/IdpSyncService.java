@@ -6,6 +6,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import de.tacticalteam.backend.domain.model.user.Role;
 import de.tacticalteam.backend.domain.port.out.IdpPort;
 import de.tacticalteam.backend.domain.port.out.RolePersistencePort;
 import de.tacticalteam.backend.domain.port.out.UserPersistencePort;
@@ -28,12 +29,15 @@ public class IdpSyncService {
         try {
             var idpUsers = idpPort.getUsersAndRoleIds();
             var idpRoles = idpPort.getRoles();
+            var idpRoleIds = idpRoles.stream()
+                .map(Role::id)
+                .toList();
             var rolesToDelete = rolePersistencePort.findAll()
                 .stream()
-                .filter(role -> !idpRoles.contains(role))
+                .filter(role -> !idpRoleIds.contains(role.id()))
                 .toList();
-            rolePersistencePort.saveAll(idpRoles);
             rolePersistencePort.deleteAll(rolesToDelete);
+            rolePersistencePort.saveAll(idpRoles);
 
             var users = idpUsers.entrySet()
                 .stream()
