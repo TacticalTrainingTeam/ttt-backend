@@ -1,6 +1,8 @@
 package de.tacticalteam.backend.adapter.out.persistence;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.stereotype.Component;
 
@@ -16,15 +18,17 @@ public class UserPersistenceAdapter implements UserPersistencePort {
     private final UserRepository userRepository;
 
     @Override
-    public void syncFromIdp(List<User> users) {
-        users.forEach(user -> {
+    public void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds) {
+        usersAndRoleIds.forEach((user, roleIds) -> {
             userRepository.upsertFromIdp(user.id(),
                 user.name(),
                 user.avatarUrl(),
                 user.steamId(),
                 user.arma3Name());
             userRepository.deleteRolesOfUser(user.id());
-            user.roles().forEach(role -> userRepository.insertUserRole(user.id(), role.id()));
+            if (!roleIds.isEmpty()) {
+                userRepository.insertUserRoles(user.id(), roleIds);
+            }
         });
     }
 }

@@ -1,5 +1,6 @@
 package de.tacticalteam.backend.adapter.out.persistence.jpa;
 
+import java.util.Collection;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.Modifying;
@@ -32,6 +33,9 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
     void deleteRolesOfUser(@Param("userId") UUID userId);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
-    @Query(value = "INSERT INTO user_roles (user_id, role_id) VALUES (:userId, :roleId)", nativeQuery = true)
-    void insertUserRole(@Param("userId") UUID userId, @Param("roleId") UUID roleId);
+    @Query(value = """
+        INSERT INTO user_roles (user_id, role_id)
+        SELECT :userId, r.id FROM roles r WHERE r.id IN (:roleIds)
+        """, nativeQuery = true)
+    void insertUserRoles(@Param("userId") UUID userId, @Param("roleIds") Collection<UUID> roleIds);
 }

@@ -38,19 +38,7 @@ public class IdpSyncService {
                 .toList();
             rolePersistencePort.deleteAll(rolesToDelete);
             rolePersistencePort.syncFromIdp(idpRoles);
-
-            var users = idpUsers.entrySet()
-                .stream()
-                .map(entry -> {
-                    var resultingRoles = idpRoles.stream()
-                        .filter(role -> entry.getValue()
-                            .contains(role.id()))
-                        .toList();
-                    return entry.getKey()
-                        .withRoles(resultingRoles);
-                })
-                .toList();
-            userPersistencePort.syncFromIdp(users);
+            userPersistencePort.syncFromIdp(idpUsers);
             log.info("Finished synchronization of IDP roles and users");
         } catch (Exception e) {
             log.error("Error during synchronization of IDP roles and users", e);
