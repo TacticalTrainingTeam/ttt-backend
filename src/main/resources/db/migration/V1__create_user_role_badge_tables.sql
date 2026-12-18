@@ -11,10 +11,11 @@ CREATE TABLE roles
 CREATE TABLE badges
 (
     id              UUID    NOT NULL PRIMARY KEY,
+    type            VARCHAR NOT NULL,
+    weight          INTEGER NOT NULL,
     name            VARCHAR NOT NULL,
     description     VARCHAR,
-    image_reference VARCHAR,
-    weight          INTEGER NOT NULL
+    image_reference VARCHAR
 );
 
 CREATE TABLE users
