@@ -36,5 +36,7 @@ management:
 springdoc:
   swagger-ui:
     urls:
+      - url: /contracts/api-v1.openapi.yaml
+        name: API v1
       - url: /contracts/squadxml.openapi.yaml
         name: SquadXML

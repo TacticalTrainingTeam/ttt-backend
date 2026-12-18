@@ -1,0 +1,112 @@
+openapi: "3.1.2"
+info:
+  title: "TTT Backend API v1"
+  version: "v1"
+servers:
+  - url: "/api/v1"
+    description: "Relative to current host"
+paths:
+  /users:
+    get:
+      tags:
+        - "users"
+      operationId: "getUsers"
+      description: "Retrieve a list of users"
+      parameters:
+        - name: "includeUsersWithoutRoles"
+          description: "Whether to include users without any roles in the response"
+          in: "query"
+          required: false
+          schema:
+            type: "boolean"
+            default: false
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/User"
+components:
+  schemas:
+    Role:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        type:
+          $ref: "#/components/schemas/RoleType"
+        name:
+          type: "string"
+        description:
+          type: "string"
+        imageReference:
+          type: "string"
+      required:
+        - "id"
+        - "type"
+        - "name"
+    Badge:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        type:
+          $ref: "#/components/schemas/BadgeType"
+        name:
+          type: "string"
+        weight:
+          type: "integer"
+        description:
+          type: "string"
+        imageReference:
+          type: "string"
+      required:
+        - "id"
+        - "type"
+        - "name"
+        - "weight"
+    RoleType:
+      type: "string"
+      enum:
+        - "RANK"
+        - "DEPARTMENT"
+        - "FUNCTION"
+        - "OTHER"
+    BadgeType:
+      type: "string"
+      enum:
+        - "MEDAL"
+        - "CAMPAIGN"
+        - "ACHIEVEMENT"
+        - "OTHER"
+    User:
+      type: "object"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        name:
+          type: "string"
+        rank:
+          $ref: "#/components/schemas/Role"
+        roles:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Role"
+        badges:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Badge"
+        avatarUrl:
+          type: "string"
+          format: "url"
+        memberSince:
+          type: "string"
+          format: "date"
+        steamId:
+          type: "string"

@@ -8,7 +8,7 @@ import de.tacticalteam.backend.domain.model.user.User;
 
 public interface UserPersistencePort {
 
-    List<User> getAllUsersWithRoles();
+    List<User> getUsers(boolean includeUsersWithoutRoles);
 
     void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds);
 }

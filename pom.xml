@@ -57,7 +57,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security-oauth2-client</artifactId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -161,6 +161,36 @@
                 <version>${openapi-generator-maven-plugin.version}</version>
                 <executions>
                     <execution>
+                        <id>api-v1</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${project.basedir}/src/main/resources/static/contracts/api-v1.openapi.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <generateApiTests>false</generateApiTests>
+                            <generateModelTests>false</generateModelTests>
+                            <generateModelDocumentation>false</generateModelDocumentation>
+                            <invokerPackage>de.tacticalteam.backend.adapter.in.web</invokerPackage>
+                            <apiPackage>de.tacticalteam.backend.adapter.in.web</apiPackage>
+                            <modelPackage>de.tacticalteam.backend.adapter.in.web</modelPackage>
+                            <modelNameSuffix>Dto</modelNameSuffix>
+                            <ignoreFileOverride>.openapi-generator-java-sources.ignore</ignoreFileOverride>
+                            <configOptions>
+                                <useSpringBoot4>true</useSpringBoot4>
+                                <useJackson3>true</useJackson3>
+                                <useJspecify>true</useJspecify>
+                                <useBeanValidation>true</useBeanValidation>
+                                <useJakartaEe>true</useJakartaEe>
+                                <interfaceOnly>true</interfaceOnly>
+                                <useTags>true</useTags>
+                                <useRecords>true</useRecords>
+                                <requestMappingMode>api_interface</requestMappingMode>
+                            </configOptions>
+                        </configuration>
+                    </execution>
+
+                    <execution>
                         <id>squadxml</id>
                         <goals>
                             <goal>generate</goal>
@@ -184,7 +214,8 @@
                                 <useJakartaEe>true</useJakartaEe>
                                 <interfaceOnly>true</interfaceOnly>
                                 <useTags>true</useTags>
-                                <useRecords>true></useRecords>
+                                <useRecords>true</useRecords>
+                                <requestMappingMode>api_interface</requestMappingMode>
                             </configOptions>
                         </configuration>
                     </execution>
@@ -215,7 +246,7 @@
                                 <interfaceOnly>true</interfaceOnly>
                                 <useOneOfInterfaces>false</useOneOfInterfaces>
                                 <useTags>true</useTags>
-                                <useRecords>true></useRecords>
+                                <useRecords>true</useRecords>
                             </configOptions>
                         </configuration>
                     </execution>

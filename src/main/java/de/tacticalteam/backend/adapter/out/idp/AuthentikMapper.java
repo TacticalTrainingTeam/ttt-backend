@@ -58,13 +58,13 @@ abstract class AuthentikMapper {
         Map.entry(UUID.fromString("41ef10b1-b343-4ebd-9a1a-a8e37ece688c"), Pair.of(RoleCode.ABTEILUNG_VERBINDUNG_EXTERN, RoleType.DEPARTMENT)),
         Map.entry(UUID.fromString("5c516915-8835-47c7-8cc3-73c97117277c"), Pair.of(RoleCode.ABTEILUNG_VERBINDUNG_INTERN, RoleType.DEPARTMENT))
     );
-
-    //@formatter:oon
+    //@formatter:on
+    
     private static final String TTT_PREFIX_REGEX = "^\\[TTT\\]";
 
     @Mapping(target = "id", source = "userDto.uuid")
     @Mapping(target = "name", source = "userDto.name", qualifiedByName = "mapName")
-    @Mapping(target = "avatarUrl", source = "userDto.avatar", conditionExpression = "java(userDto.getAvatar().startsWith(\"https://\"))")
+    @Mapping(target = "avatarUrl", source = "userDto.avatar", conditionExpression = "java(userDto.avatar().startsWith(\"https://\"))")
     @Mapping(target = "steamId", source = "steamId")
     @Mapping(target = "arma3Name", source = "userDto", qualifiedByName = "mapArma3Name")
     @Mapping(target = "roles", ignore = true)
@@ -73,11 +73,11 @@ abstract class AuthentikMapper {
     abstract User toDomain(UserDto userDto, String steamId);
 
     Role toDomain(GroupDto groupDto) {
-        if (groupDto == null || !ROLE_MAPPING.containsKey(groupDto.getPk())) {
+        if (groupDto == null || !ROLE_MAPPING.containsKey(groupDto.pk())) {
             return null;
         }
-        var mappingInfo = ROLE_MAPPING.get(groupDto.getPk());
-        return new Role(groupDto.getPk(), mappingInfo.getLeft(), mappingInfo.getRight(), groupDto.getName(), null, null);
+        var mappingInfo = ROLE_MAPPING.get(groupDto.pk());
+        return new Role(groupDto.pk(), mappingInfo.getLeft(), mappingInfo.getRight(), groupDto.name(), null, null);
     }
 
     List<Role> toDomain(List<GroupDto> groups) {
@@ -95,7 +95,7 @@ abstract class AuthentikMapper {
 
     @Named("mapArma3Name")
     String mapArma3Name(UserDto userDto) {
-        return Optional.ofNullable(userDto.getAttributes())
+        return Optional.ofNullable(userDto.attributes())
             .map(attr -> attr.get("ttt"))
             .map(attr -> attr instanceof Map<?, ?> map ? map.get("arma3name") : null)
             .map(Object::toString)

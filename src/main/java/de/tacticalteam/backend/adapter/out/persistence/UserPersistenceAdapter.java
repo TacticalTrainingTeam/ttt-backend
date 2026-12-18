@@ -20,8 +20,10 @@ public class UserPersistenceAdapter implements UserPersistencePort {
     private final UserMapper userMapper;
 
     @Override
-    public List<User> getAllUsersWithRoles() {
-        return userMapper.toDomain(userRepository.findAllByRolesNotEmpty());
+    public List<User> getUsers(boolean includeUsersWithoutRoles) {
+        return includeUsersWithoutRoles ?
+            userMapper.toDomain(userRepository.findAll()) :
+            userMapper.toDomain(userRepository.findAllByRolesNotEmpty());
     }
 
     @Override
