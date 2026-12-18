@@ -23,9 +23,9 @@ CREATE TABLE users
     id           UUID    NOT NULL PRIMARY KEY,
     name         VARCHAR NOT NULL,
     avatar_url   VARCHAR,
-    member_since DATE,
     steam_id     VARCHAR,
-    arma3_name   VARCHAR
+    arma3_name   VARCHAR,
+    member_since DATE
 );
 
 CREATE TABLE user_roles
