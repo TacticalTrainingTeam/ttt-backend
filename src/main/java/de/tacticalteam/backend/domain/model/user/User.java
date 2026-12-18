@@ -11,12 +11,11 @@ import org.jspecify.annotations.Nullable;
 import de.tacticalteam.backend.domain.model.badge.Badge;
 import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.role.RoleType;
-import lombok.With;
 
 @NullMarked
 public record User(UUID id,
                    String name,
-                   @With List<Role> roles,
+                   List<Role> roles,
                    List<Badge> badges,
                    @Nullable String avatarUrl,
                    @Nullable LocalDate memberSince,

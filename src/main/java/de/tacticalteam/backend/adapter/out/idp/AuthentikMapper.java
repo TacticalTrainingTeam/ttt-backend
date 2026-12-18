@@ -68,7 +68,6 @@ abstract class AuthentikMapper {
     @Mapping(target = "steamId", source = "steamId")
     @Mapping(target = "arma3Name", source = "userDto", qualifiedByName = "mapArma3Name")
     @Mapping(target = "roles", ignore = true)
-    @Mapping(target = "withRoles", ignore = true)
     @Mapping(target = "badges", ignore = true)
     @Mapping(target = "memberSince", ignore = true)
     abstract User toDomain(UserDto userDto, String steamId);
