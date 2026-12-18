@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.domain.model.user;
+package de.tacticalteam.backend.domain.model.badge;
 
 public enum BadgeType {
     MEDAL,

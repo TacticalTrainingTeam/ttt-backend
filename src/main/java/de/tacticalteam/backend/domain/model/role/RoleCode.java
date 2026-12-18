@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.domain.model.user;
+package de.tacticalteam.backend.domain.model.role;
 
 public enum RoleCode {
     OFFIZIER,

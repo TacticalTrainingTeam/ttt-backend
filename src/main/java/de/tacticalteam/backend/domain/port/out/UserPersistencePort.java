@@ -7,5 +7,8 @@ import java.util.UUID;
 import de.tacticalteam.backend.domain.model.user.User;
 
 public interface UserPersistencePort {
+
+    List<User> getAllUsersWithRoles();
+
     void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds);
 }

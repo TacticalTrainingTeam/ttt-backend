@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 import de.tacticalteam.backend.adapter.out.persistence.jpa.UserRepository;
+import de.tacticalteam.backend.adapter.out.persistence.jpa.mapping.UserMapper;
 import de.tacticalteam.backend.domain.model.user.User;
 import de.tacticalteam.backend.domain.port.out.UserPersistencePort;
 import lombok.RequiredArgsConstructor;
@@ -16,15 +17,17 @@ import lombok.RequiredArgsConstructor;
 public class UserPersistenceAdapter implements UserPersistencePort {
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
+
+    @Override
+    public List<User> getAllUsersWithRoles() {
+        return userMapper.toDomain(userRepository.findAllByRolesNotEmpty());
+    }
 
     @Override
     public void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds) {
         usersAndRoleIds.forEach((user, roleIds) -> {
-            userRepository.upsertFromIdp(user.id(),
-                user.name(),
-                user.avatarUrl(),
-                user.steamId(),
-                user.arma3Name());
+            userRepository.upsertFromIdp(user.id(), user.name(), user.avatarUrl(), user.steamId(), user.arma3Name());
             userRepository.deleteRolesOfUser(user.id());
             if (!roleIds.isEmpty()) {
                 userRepository.insertUserRoles(user.id(), roleIds);

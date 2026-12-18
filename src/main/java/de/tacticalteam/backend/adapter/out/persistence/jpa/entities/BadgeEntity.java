@@ -2,13 +2,11 @@ package de.tacticalteam.backend.adapter.out.persistence.jpa.entities;
 
 import java.util.UUID;
 
-import de.tacticalteam.backend.domain.model.user.BadgeType;
+import de.tacticalteam.backend.domain.model.badge.BadgeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;

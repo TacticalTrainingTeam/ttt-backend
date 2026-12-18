@@ -19,7 +19,7 @@ import de.tacticalteam.backend.adapter.out.idp.authentik.api.SourcesApi;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.GroupDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserSourceConnectionDto;
-import de.tacticalteam.backend.domain.model.user.Role;
+import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.user.User;
 import de.tacticalteam.backend.domain.port.out.IdpPort;
 import lombok.RequiredArgsConstructor;

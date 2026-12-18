@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.jspecify.annotations.NonNull;
 
-import de.tacticalteam.backend.domain.model.user.Role;
+import de.tacticalteam.backend.domain.model.role.Role;
 
 public interface RolePersistencePort {
 

@@ -1,6 +1,7 @@
 package de.tacticalteam.backend.adapter.out.persistence.jpa;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.Modifying;
@@ -11,6 +12,8 @@ import org.springframework.data.repository.query.Param;
 import de.tacticalteam.backend.adapter.out.persistence.jpa.entities.UserEntity;
 
 public interface UserRepository extends JpaRepository<UserEntity, UUID> {
+
+    List<UserEntity> findAllByRolesNotEmpty();
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query(value = """
