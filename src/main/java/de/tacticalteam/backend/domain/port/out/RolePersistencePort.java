@@ -10,7 +10,7 @@ public interface RolePersistencePort {
 
     @NonNull List<Role> findAll();
 
-    void saveAll(List<Role> roles);
+    void syncFromIdp(List<Role> roles);
 
     void deleteAll(List<Role> roles);
 }

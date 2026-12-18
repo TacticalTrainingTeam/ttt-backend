@@ -5,5 +5,5 @@ import java.util.List;
 import de.tacticalteam.backend.domain.model.user.User;
 
 public interface UserPersistencePort {
-    void saveAll(List<User> users);
+    void syncFromIdp(List<User> users);
 }
