@@ -7,7 +7,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 @NullMarked
-public record Role(UUID id, RoleCode code, RoleType type, String name, @Nullable String description, @Nullable String imageReference) {
+public record Role(UUID id, RoleCode code, RoleType type, String name, @Nullable String description) {
 
     private static final Set<RoleCode> MEMBER_ROLES = Set.of(RoleCode.OFFIZIER, RoleCode.UNTEROFFIZIER, RoleCode.VETERAN, RoleCode.SOLDAT);
 

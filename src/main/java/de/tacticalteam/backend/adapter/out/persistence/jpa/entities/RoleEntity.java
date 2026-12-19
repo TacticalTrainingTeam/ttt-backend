@@ -39,7 +39,4 @@ public class RoleEntity {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "image_reference")
-    private String imageReference;
-
 }
