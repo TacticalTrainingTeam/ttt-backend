@@ -21,6 +21,7 @@ public class IdpSyncService implements IdpSyncInPort {
     private final UserPersistenceOutPort userPersistenceOutPort;
 
     @Transactional
+    @Override
     public void syncRolesAndUsers() {
         log.info("Starting synchronization of IDP roles and users");
         var idpUsers = idpOutPort.getUsersAndRoleIds();
