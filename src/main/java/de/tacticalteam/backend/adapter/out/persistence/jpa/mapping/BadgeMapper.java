@@ -14,8 +14,4 @@ public interface BadgeMapper {
     BadgeEntity toEntity(Badge badge);
 
     Badge toDomain(BadgeEntity badgeEntity);
-
-    @ValueMapping(target = "OTHER", source = MappingConstants.ANY_REMAINING)
-    @ValueMapping(target = "OTHER", source = MappingConstants.NULL)
-    BadgeType mapBadgeType(String type);
 }

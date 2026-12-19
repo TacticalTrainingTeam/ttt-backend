@@ -16,10 +16,8 @@ import org.springframework.stereotype.Component;
 
 import de.tacticalteam.backend.adapter.out.idp.authentik.api.CoreApi;
 import de.tacticalteam.backend.adapter.out.idp.authentik.api.SourcesApi;
-import de.tacticalteam.backend.adapter.out.idp.authentik.model.GroupDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserSourceConnectionDto;
-import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.user.User;
 import de.tacticalteam.backend.domain.port.out.IdpOutPort;
 import lombok.RequiredArgsConstructor;
@@ -36,12 +34,6 @@ public class AuthentikAdapter implements IdpOutPort {
     private final CoreApi coreApi;
     private final SourcesApi sourcesApi;
     private final AuthentikMapper mapper;
-
-    @Override
-    public @NonNull List<Role> getRoles() {
-        var idpGroups = fetchGroups();
-        return mapper.toDomain(idpGroups);
-    }
 
     @Override
     public @NonNull Map<User, List<UUID>> getUsersAndRoleIds() {
@@ -134,30 +126,4 @@ public class AuthentikAdapter implements IdpOutPort {
         return userUuidAndSteamId;
     }
 
-    private List<GroupDto> fetchGroups() {
-        var groups = new ArrayList<GroupDto>();
-        var page = BigDecimal.ONE;
-        do {
-            var response = coreApi.coreGroupsList(null,
-                false,
-                false,
-                false,
-                false,
-                null,
-                null,
-                null,
-                null,
-                null,
-                page.intValue(),
-                null,
-                null);
-            Objects.requireNonNull(response.getBody());
-            page = response.getBody()
-                .pagination()
-                .next();
-            groups.addAll(response.getBody()
-                .results());
-        } while (!page.equals(BigDecimal.ZERO));
-        return groups;
-    }
 }

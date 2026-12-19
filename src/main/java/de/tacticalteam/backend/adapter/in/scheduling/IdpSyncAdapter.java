@@ -15,7 +15,7 @@ public class IdpSyncAdapter {
     private final IdpSyncInPort idpSyncInPort;
 
     @Scheduled(fixedRate = 600, initialDelay = 10, timeUnit = TimeUnit.SECONDS)
-    public void syncRolesAndUsers() {
-        idpSyncInPort.syncRolesAndUsers();
+    public void syncUsers() {
+        idpSyncInPort.syncUsers();
     }
 }

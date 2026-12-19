@@ -2,8 +2,12 @@ package de.tacticalteam.backend.adapter.out.persistence.jpa.entities;
 
 import java.util.UUID;
 
+import de.tacticalteam.backend.domain.model.role.RoleCode;
+import de.tacticalteam.backend.domain.model.role.RoleType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -22,10 +26,12 @@ public class RoleEntity {
     private UUID id;
 
     @Column(name = "code", nullable = false)
-    private String code;
+    @Enumerated(EnumType.STRING)
+    private RoleCode code;
 
     @Column(name = "type", nullable = false)
-    private String type;
+    @Enumerated(EnumType.STRING)
+    private RoleType type;
 
     @Column(name = "name", nullable = false)
     private String name;
