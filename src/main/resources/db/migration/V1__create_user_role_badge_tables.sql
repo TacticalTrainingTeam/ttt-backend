@@ -1,11 +1,10 @@
 CREATE TABLE roles
 (
-    id              UUID    NOT NULL PRIMARY KEY,
-    code            VARCHAR NOT NULL UNIQUE,
-    type            VARCHAR NOT NULL,
-    name            VARCHAR NOT NULL,
-    description     VARCHAR,
-    image_reference VARCHAR
+    id          UUID    NOT NULL PRIMARY KEY,
+    code        VARCHAR NOT NULL UNIQUE,
+    type        VARCHAR NOT NULL,
+    name        VARCHAR NOT NULL,
+    description VARCHAR
 );
 
 CREATE TABLE badges
@@ -15,7 +14,7 @@ CREATE TABLE badges
     name            VARCHAR NOT NULL,
     weight          INTEGER NOT NULL,
     description     VARCHAR,
-    image_reference VARCHAR
+    image_reference VARCHAR NOT NULL
 );
 
 CREATE TABLE users

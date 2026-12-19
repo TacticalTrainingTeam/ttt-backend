@@ -34,7 +34,7 @@ public class BadgeEntity {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "image_reference")
+    @Column(name = "image_reference", nullable = false)
     private String imageReference;
 
     @Column(name = "weight", nullable = false)

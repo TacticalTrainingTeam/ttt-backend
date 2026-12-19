@@ -47,8 +47,6 @@ components:
           type: "integer"
         description:
           type: "string"
-        imageReference:
-          type: "string"
       required:
         - "id"
         - "code"
@@ -75,6 +73,7 @@ components:
         - "type"
         - "name"
         - "weight"
+        - "imageReference"
     RoleCode:
       type: "string"
       enum:
