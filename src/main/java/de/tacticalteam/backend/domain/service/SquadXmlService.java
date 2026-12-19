@@ -2,7 +2,7 @@ package de.tacticalteam.backend.domain.service;
 
 import org.springframework.stereotype.Service;
 
-import de.tacticalteam.backend.domain.model.squad.Squad;
+import de.tacticalteam.backend.domain.model.squad.SquadXml;
 import de.tacticalteam.backend.domain.port.in.SquadXmlPort;
 import lombok.RequiredArgsConstructor;
 
@@ -13,14 +13,14 @@ public class SquadXmlService implements SquadXmlPort {
     private final UserService userService;
 
     @Override
-    public Squad getTttSquad() {
-        return Squad.ttt()
+    public SquadXml getTttSquad() {
+        return SquadXml.ttt()
             .withMembers(userService.getMembers());
     }
 
     @Override
-    public Squad getTttSubduedSquad() {
-        return Squad.tttSubdued()
+    public SquadXml getTttSubduedSquad() {
+        return SquadXml.tttSubdued()
             .withMembers(userService.getMembers());
     }
 }

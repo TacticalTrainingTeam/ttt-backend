@@ -6,7 +6,7 @@ import de.tacticalteam.backend.domain.model.user.User;
 import lombok.With;
 
 @With
-public record Squad(String nick, String name, String email, String web, String picture, String title, List<User> members) {
+public record SquadXml(String nick, String name, String email, String web, String picture, String title, List<User> members) {
 
     private static final String NICK = "TTT";
     private static final String NAME = "Tactical Training Team";
@@ -17,11 +17,11 @@ public record Squad(String nick, String name, String email, String web, String p
     private static final String TITLE = "Tactical Training Team";
 
 
-    public static Squad ttt() {
-        return new Squad(NICK, NAME, EMAIL, WEB, PICTURE, TITLE, List.of());
+    public static SquadXml ttt() {
+        return new SquadXml(NICK, NAME, EMAIL, WEB, PICTURE, TITLE, List.of());
     }
 
-    public static Squad tttSubdued() {
-        return new Squad(NICK, NAME, EMAIL, WEB, PICTURE_SUBDUED, TITLE, List.of());
+    public static SquadXml tttSubdued() {
+        return new SquadXml(NICK, NAME, EMAIL, WEB, PICTURE_SUBDUED, TITLE, List.of());
     }
 }

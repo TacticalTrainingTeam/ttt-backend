@@ -41,6 +41,8 @@ components:
           $ref: "#/components/schemas/RoleType"
         name:
           type: "string"
+        weight:
+          type: "integer"
         description:
           type: "string"
         imageReference:
@@ -105,6 +107,8 @@ components:
         avatarUrl:
           type: "string"
           format: "url"
+        isMember:
+          type: "boolean"
         memberSince:
           type: "string"
           format: "date"
