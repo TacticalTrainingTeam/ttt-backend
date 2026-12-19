@@ -1,10 +1,11 @@
 package de.tacticalteam.backend.adapter.in.web.users;
 
+import java.net.URI;
 import java.util.List;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.Named;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import de.tacticalteam.backend.adapter.in.web.BadgeDto;
@@ -24,24 +25,29 @@ public interface UsersMapper {
 
     List<UserDto> toDto(List<User> users);
 
-    @Mapping(target = "imageReference", source = "imageReference", qualifiedByName = "toAbsoluteUrl")
+    @Mapping(target = "imageUrl", source = "imageReference")
     BadgeDto toDto(Badge badge);
 
     @Mapping(target = "weight", expression = "java(role.weight())")
     RoleDto toDto(Role role);
 
-    @Named("toAbsoluteUrl")
-    default String toAbsoluteUrl(String reference) {
-        if (reference.startsWith("http://") || reference.startsWith("https://")) {
-            return reference;
+    default URI toUrl(String reference) {
+        if (reference == null) {
+            return null;
         }
-
         try {
+            if (reference.startsWith("http://") || reference.startsWith("https://")) {
+                return URI.create(reference);
+            }
+
             return ServletUriComponentsBuilder.fromCurrentContextPath()
                 .path(reference)
-                .toUriString();
+                .build()
+                .toUri();
         } catch (IllegalStateException exception) {
-            return reference;
+            LoggerFactory.getLogger(UsersMapper.class)
+                .error("Error creating URI from reference: {}", reference, exception);
+            return null;
         }
     }
 }
