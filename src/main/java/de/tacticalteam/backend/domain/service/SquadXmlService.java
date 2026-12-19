@@ -3,12 +3,12 @@ package de.tacticalteam.backend.domain.service;
 import org.springframework.stereotype.Service;
 
 import de.tacticalteam.backend.domain.model.squad.SquadXml;
-import de.tacticalteam.backend.domain.port.in.SquadXmlPort;
+import de.tacticalteam.backend.domain.port.in.SquadXmlInPort;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class SquadXmlService implements SquadXmlPort {
+public class SquadXmlService implements SquadXmlInPort {
 
     private final UserService userService;
 

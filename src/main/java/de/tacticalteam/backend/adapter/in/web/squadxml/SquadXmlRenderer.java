@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.adapter.in.squadxml;
+package de.tacticalteam.backend.adapter.in.web.squadxml;
 
 import java.io.StringWriter;
 import java.util.Optional;
@@ -10,7 +10,9 @@ import javax.xml.stream.XMLStreamWriter;
 import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.squad.SquadXml;
 import de.tacticalteam.backend.domain.model.user.User;
+import lombok.experimental.UtilityClass;
 
+@UtilityClass
 public class SquadXmlRenderer {
 
     private static final String NOT_AVAILABLE = "N/A";

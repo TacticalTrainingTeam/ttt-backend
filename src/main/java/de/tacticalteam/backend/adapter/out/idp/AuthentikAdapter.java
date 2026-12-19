@@ -21,14 +21,14 @@ import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserDto;
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserSourceConnectionDto;
 import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.user.User;
-import de.tacticalteam.backend.domain.port.out.IdpPort;
+import de.tacticalteam.backend.domain.port.out.IdpOutPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class AuthentikAdapter implements IdpPort {
+public class AuthentikAdapter implements IdpOutPort {
 
     private static final String STEAM_SOURCE_SLUG = "steam";
     private static final Pattern STEAM_OPEN_ID = Pattern.compile("^https://steamcommunity\\.com/openid/id/([0-9]+)$");
