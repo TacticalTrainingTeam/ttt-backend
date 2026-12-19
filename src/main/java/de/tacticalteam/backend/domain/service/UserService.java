@@ -15,6 +15,7 @@ public class UserService implements UserInPort {
 
     private final UserPersistenceOutPort userPersistenceOutPort;
 
+    @Override
     public List<User> getUsers(boolean includeUsersWithoutRoles) {
         return userPersistenceOutPort.getUsers(includeUsersWithoutRoles)
             .stream()
