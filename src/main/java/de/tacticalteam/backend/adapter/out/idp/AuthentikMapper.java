@@ -64,7 +64,7 @@ abstract class AuthentikMapper {
 
     @Mapping(target = "id", source = "userDto.uuid")
     @Mapping(target = "name", source = "userDto.name", qualifiedByName = "mapName")
-    @Mapping(target = "avatarUrl", source = "userDto.avatar", conditionExpression = "java(userDto.avatar().startsWith(\"https://\"))")
+    @Mapping(target = "avatarUrl", source = "userDto.avatar", conditionExpression = "java(userDto.avatar() != null && userDto.avatar().startsWith(\"https://\"))")
     @Mapping(target = "steamId", source = "steamId")
     @Mapping(target = "arma3Name", source = "userDto", qualifiedByName = "mapArma3Name")
     @Mapping(target = "roles", ignore = true)
