@@ -18,10 +18,12 @@ public class SquadXmlRenderer {
     private static final String NOT_AVAILABLE = "N/A";
     private static final String TTT_TAG_PREFIX = "[TTT] ";
 
+    private static final XMLOutputFactory XML_OUTPUT_FACTORY = XMLOutputFactory.newFactory();
+
     public String render(SquadXml squadXml) {
         StringWriter output = new StringWriter();
         try {
-            XMLStreamWriter writer = XMLOutputFactory.newFactory()
+            XMLStreamWriter writer = XML_OUTPUT_FACTORY
                 .createXMLStreamWriter(output);
             writer.writeStartDocument("UTF-8", "1.0");
             writer.writeDTD("<!DOCTYPE squad SYSTEM \"squad.dtd\">");

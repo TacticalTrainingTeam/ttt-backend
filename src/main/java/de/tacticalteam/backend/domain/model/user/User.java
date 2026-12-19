@@ -3,6 +3,7 @@ package de.tacticalteam.backend.domain.model.user;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.jspecify.annotations.NullMarked;
@@ -30,11 +31,9 @@ public record User(UUID id,
             .orElse(null);
     }
 
-    public boolean hasRank() {
-        return rank() != null;
-    }
-
     public boolean isMember() {
-        return rank() != null && rank().isMemberRole();
+        return Optional.ofNullable(rank())
+            .map(Role::isMemberRole)
+            .orElse(false);
     }
 }

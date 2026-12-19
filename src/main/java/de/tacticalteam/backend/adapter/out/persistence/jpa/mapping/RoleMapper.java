@@ -22,10 +22,4 @@ public interface RoleMapper {
 
     List<Role> toDomain(List<RoleEntity> roleEntities);
 
-    @ValueMapping(target = "OTHER", source = MappingConstants.ANY_REMAINING)
-    @ValueMapping(target = "OTHER", source = MappingConstants.NULL)
-    RoleType mapRoleType(String type);
-
-    @ValueMapping(target = MappingConstants.THROW_EXCEPTION, source = MappingConstants.ANY_REMAINING)
-    RoleCode mapRoleCode(String code);
 }
