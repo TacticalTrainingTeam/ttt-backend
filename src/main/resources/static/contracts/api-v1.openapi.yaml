@@ -66,8 +66,9 @@ components:
           type: "integer"
         description:
           type: "string"
-        imageReference:
+        imageUrl:
           type: "string"
+          format: "uri"
       required:
         - "id"
         - "type"
@@ -145,7 +146,7 @@ components:
             $ref: "#/components/schemas/Badge"
         avatarUrl:
           type: "string"
-          format: "url"
+          format: "uri"
         isMember:
           type: "boolean"
         memberSince:
