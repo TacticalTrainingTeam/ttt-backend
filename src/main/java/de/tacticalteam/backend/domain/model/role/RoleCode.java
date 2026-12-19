@@ -1,5 +1,6 @@
 package de.tacticalteam.backend.domain.model.role;
 
+// Enum order also determines role weight
 public enum RoleCode {
     OFFIZIER,
     UNTEROFFIZIER,

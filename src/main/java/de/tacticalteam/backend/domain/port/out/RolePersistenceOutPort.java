@@ -6,11 +6,11 @@ import org.jspecify.annotations.NonNull;
 
 import de.tacticalteam.backend.domain.model.role.Role;
 
-public interface RolePersistencePort {
+public interface RolePersistenceOutPort {
 
     @NonNull List<Role> findAll();
 
-    void syncFromIdp(List<Role> roles);
+    void updateRolesPartially(List<Role> roles);
 
     void deleteAll(List<Role> roles);
 }

@@ -9,12 +9,12 @@ import org.springframework.stereotype.Component;
 import de.tacticalteam.backend.adapter.out.persistence.jpa.UserRepository;
 import de.tacticalteam.backend.adapter.out.persistence.jpa.mapping.UserMapper;
 import de.tacticalteam.backend.domain.model.user.User;
-import de.tacticalteam.backend.domain.port.out.UserPersistencePort;
+import de.tacticalteam.backend.domain.port.out.UserPersistenceOutPort;
 import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
-public class UserPersistenceAdapter implements UserPersistencePort {
+public class UserPersistenceAdapter implements UserPersistenceOutPort {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
@@ -27,9 +27,9 @@ public class UserPersistenceAdapter implements UserPersistencePort {
     }
 
     @Override
-    public void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds) {
+    public void updateUsersPartially(Map<User, List<UUID>> usersAndRoleIds) {
         usersAndRoleIds.forEach((user, roleIds) -> {
-            userRepository.upsertFromIdp(user.id(), user.name(), user.avatarUrl(), user.steamId(), user.arma3Name());
+            userRepository.upsertPartialUser(user.id(), user.name(), user.avatarUrl(), user.steamId(), user.arma3Name());
             userRepository.deleteRolesOfUser(user.id());
             if (!roleIds.isEmpty()) {
                 userRepository.insertUserRoles(user.id(), roleIds);

@@ -1,4 +1,4 @@
-package de.tacticalteam.backend.adapter.in.users;
+package de.tacticalteam.backend.adapter.in.web.users;
 
 import java.util.List;
 

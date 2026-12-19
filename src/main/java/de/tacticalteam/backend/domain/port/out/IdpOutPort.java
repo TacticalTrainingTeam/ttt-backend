@@ -9,7 +9,7 @@ import org.jspecify.annotations.NonNull;
 import de.tacticalteam.backend.domain.model.role.Role;
 import de.tacticalteam.backend.domain.model.user.User;
 
-public interface IdpPort {
+public interface IdpOutPort {
 
     @NonNull List<Role> getRoles();
 

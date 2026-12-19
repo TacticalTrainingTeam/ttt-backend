@@ -18,8 +18,5 @@ public interface RoleRepository extends JpaRepository<RoleEntity, UUID> {
         ON CONFLICT (id) DO UPDATE
         SET code = EXCLUDED.code, type = EXCLUDED.type, name = EXCLUDED.name
         """, nativeQuery = true)
-    void upsertFromIdp(@Param("id") UUID id,
-                       @Param("code") String code,
-                       @Param("type") String type,
-                       @Param("name") String name);
+    void upsertPartialRole(@Param("id") UUID id, @Param("code") String code, @Param("type") String type, @Param("name") String name);
 }

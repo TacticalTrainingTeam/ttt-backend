@@ -6,9 +6,9 @@ import java.util.UUID;
 
 import de.tacticalteam.backend.domain.model.user.User;
 
-public interface UserPersistencePort {
+public interface UserPersistenceOutPort {
 
     List<User> getUsers(boolean includeUsersWithoutRoles);
 
-    void syncFromIdp(Map<User, List<UUID>> usersAndRoleIds);
+    void updateUsersPartially(Map<User, List<UUID>> usersAndRoleIds);
 }

@@ -1,13 +1,13 @@
-package de.tacticalteam.backend.adapter.in.squadxml;
+package de.tacticalteam.backend.adapter.in.web.squadxml;
 
 import org.jspecify.annotations.NullMarked;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
-import de.tacticalteam.backend.adapter.in.squadxml.api.SquadXmlApi;
+import de.tacticalteam.backend.adapter.in.web.squadxml.api.SquadXmlApi;
 import de.tacticalteam.backend.domain.model.squad.SquadXml;
-import de.tacticalteam.backend.domain.port.in.SquadXmlPort;
+import de.tacticalteam.backend.domain.port.in.SquadXmlInPort;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -15,21 +15,20 @@ import lombok.RequiredArgsConstructor;
 @NullMarked
 public class SquadXmlAdapter implements SquadXmlApi {
 
-    private final SquadXmlPort squadXmlPort;
+    private final SquadXmlInPort squadXmlInPort;
 
     @Override
     public ResponseEntity<String> tvtSquadXml() {
-        return xmlResponse(squadXmlPort.getTttSubduedSquad());
+        return xmlResponse(squadXmlInPort.getTttSubduedSquad());
     }
 
     @Override
     public ResponseEntity<String> squadXml() {
-        return xmlResponse(squadXmlPort.getTttSquad());
+        return xmlResponse(squadXmlInPort.getTttSquad());
     }
 
     private ResponseEntity<String> xmlResponse(SquadXml squadXml) {
-        var squadXmlRenderer = new SquadXmlRenderer();
-        var xml = squadXmlRenderer.render(squadXml);
+        var xml = SquadXmlRenderer.render(squadXml);
         return ResponseEntity.ok()
             .contentType(MediaType.APPLICATION_XML)
             .body(xml);

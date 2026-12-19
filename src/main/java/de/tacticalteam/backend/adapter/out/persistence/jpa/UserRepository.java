@@ -25,11 +25,11 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
             steam_id = EXCLUDED.steam_id,
             arma3_name = EXCLUDED.arma3_name
         """, nativeQuery = true)
-    void upsertFromIdp(@Param("id") UUID id,
-                       @Param("name") String name,
-                       @Param("avatarUrl") String avatarUrl,
-                       @Param("steamId") String steamId,
-                       @Param("arma3Name") String arma3Name);
+    void upsertPartialUser(@Param("id") UUID id,
+        @Param("name") String name,
+        @Param("avatarUrl") String avatarUrl,
+        @Param("steamId") String steamId,
+        @Param("arma3Name") String arma3Name);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query(value = "DELETE FROM user_roles WHERE user_id = :userId", nativeQuery = true)
