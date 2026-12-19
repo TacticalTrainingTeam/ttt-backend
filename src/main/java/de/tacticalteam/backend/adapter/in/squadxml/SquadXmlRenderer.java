@@ -8,7 +8,7 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 
 import de.tacticalteam.backend.domain.model.role.Role;
-import de.tacticalteam.backend.domain.model.squad.Squad;
+import de.tacticalteam.backend.domain.model.squad.SquadXml;
 import de.tacticalteam.backend.domain.model.user.User;
 
 public class SquadXmlRenderer {
@@ -16,7 +16,7 @@ public class SquadXmlRenderer {
     private static final String NOT_AVAILABLE = "N/A";
     private static final String TTT_TAG = "[TTT]";
 
-    public String render(Squad squad) {
+    public String render(SquadXml squadXml) {
         StringWriter output = new StringWriter();
         try {
             XMLStreamWriter writer = XMLOutputFactory.newFactory()
@@ -24,13 +24,13 @@ public class SquadXmlRenderer {
             writer.writeStartDocument("UTF-8", "1.0");
             writer.writeDTD("<!DOCTYPE squad SYSTEM \"squad.dtd\">");
             writer.writeStartElement("squad");
-            writer.writeAttribute("nick", squad.nick());
-            writeElement(writer, "name", squad.name());
-            writeElement(writer, "email", squad.email());
-            writeElement(writer, "web", squad.web());
-            writeElement(writer, "picture", squad.picture());
-            writeElement(writer, "title", squad.title());
-            for (User member : squad.members()) {
+            writer.writeAttribute("nick", squadXml.nick());
+            writeElement(writer, "name", squadXml.name());
+            writeElement(writer, "email", squadXml.email());
+            writeElement(writer, "web", squadXml.web());
+            writeElement(writer, "picture", squadXml.picture());
+            writeElement(writer, "title", squadXml.title());
+            for (User member : squadXml.members()) {
                 writer.writeStartElement("member");
                 writer.writeAttribute("id",
                     Optional.ofNullable(member.steamId())
@@ -51,7 +51,7 @@ public class SquadXmlRenderer {
                         .orElse(NOT_AVAILABLE));
                 writer.writeEndElement();
             }
-            for (User member : squad.members()) {
+            for (User member : squadXml.members()) {
                 writer.writeStartElement("member");
                 writer.writeAttribute("id",
                     Optional.ofNullable(member.steamId())

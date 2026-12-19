@@ -124,7 +124,7 @@ public class AuthentikAdapter implements IdpPort {
         for (var userConnection : userConnections) {
             var steamOpenId = userConnection.identifier();
             var matcher = STEAM_OPEN_ID.matcher(steamOpenId);
-            if (matcher.matches()) {
+            if (matcher.matches() && users.containsKey(userConnection.user())) {
                 var steamId = matcher.group(1);
                 var userId = users.get(userConnection.user())
                     .uuid();

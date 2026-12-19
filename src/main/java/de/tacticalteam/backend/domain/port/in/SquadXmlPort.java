@@ -1,10 +1,10 @@
 package de.tacticalteam.backend.domain.port.in;
 
-import de.tacticalteam.backend.domain.model.squad.Squad;
+import de.tacticalteam.backend.domain.model.squad.SquadXml;
 
 public interface SquadXmlPort {
 
-    Squad getTttSquad();
+    SquadXml getTttSquad();
 
-    Squad getTttSubduedSquad();
+    SquadXml getTttSubduedSquad();
 }

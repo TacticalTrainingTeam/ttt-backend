@@ -14,4 +14,8 @@ public record Role(UUID id, RoleCode code, RoleType type, String name, @Nullable
     public boolean isMemberRole() {
         return MEMBER_ROLES.contains(code);
     }
+
+    public int weight() {
+        return code.ordinal();
+    }
 }

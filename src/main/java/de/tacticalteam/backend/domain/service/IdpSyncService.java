@@ -26,22 +26,19 @@ public class IdpSyncService {
     @Transactional
     void syncRolesAndUsersWithIdp() {
         log.info("Starting synchronization of IDP roles and users");
-        try {
-            var idpUsers = idpPort.getUsersAndRoleIds();
-            var idpRoles = idpPort.getRoles();
-            var idpRoleIds = idpRoles.stream()
-                .map(Role::id)
-                .toList();
-            var rolesToDelete = rolePersistencePort.findAll()
-                .stream()
-                .filter(role -> !idpRoleIds.contains(role.id()))
-                .toList();
-            rolePersistencePort.deleteAll(rolesToDelete);
-            rolePersistencePort.syncFromIdp(idpRoles);
-            userPersistencePort.syncFromIdp(idpUsers);
-            log.info("Finished synchronization of IDP roles and users");
-        } catch (Exception e) {
-            log.error("Error during synchronization of IDP roles and users", e);
-        }
+        var idpUsers = idpPort.getUsersAndRoleIds();
+        var idpRoles = idpPort.getRoles();
+        var idpRoleIds = idpRoles.stream()
+            .map(Role::id)
+            .toList();
+        var rolesToDelete = rolePersistencePort.findAll()
+            .stream()
+            .filter(role -> !idpRoleIds.contains(role.id()))
+            .toList();
+        rolePersistencePort.deleteAll(rolesToDelete);
+        rolePersistencePort.syncFromIdp(idpRoles);
+        userPersistencePort.syncFromIdp(idpUsers);
+        log.info("Finished synchronization of IDP roles and users");
+
     }
 }

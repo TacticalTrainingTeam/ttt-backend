@@ -59,8 +59,8 @@ abstract class AuthentikMapper {
         Map.entry(UUID.fromString("5c516915-8835-47c7-8cc3-73c97117277c"), Pair.of(RoleCode.ABTEILUNG_VERBINDUNG_INTERN, RoleType.DEPARTMENT))
     );
     //@formatter:on
-    
-    private static final String TTT_PREFIX_REGEX = "^\\[TTT\\]";
+
+    private static final String TTT_PREFIX_REGEX = "^\\[TTT]";
 
     @Mapping(target = "id", source = "userDto.uuid")
     @Mapping(target = "name", source = "userDto.name", qualifiedByName = "mapName")
@@ -89,8 +89,10 @@ abstract class AuthentikMapper {
 
     @Named("mapName")
     String mapName(String name) {
-        return name.replaceFirst(TTT_PREFIX_REGEX, "")
-            .trim();
+        return Optional.ofNullable(name)
+            .map(s -> s.replaceFirst(TTT_PREFIX_REGEX, "")
+                .trim())
+            .orElseThrow();
     }
 
     @Named("mapArma3Name")
