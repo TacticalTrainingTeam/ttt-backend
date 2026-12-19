@@ -152,5 +152,3 @@ components:
         memberSince:
           type: "string"
           format: "date"
-        steamId:
-          type: "string"
