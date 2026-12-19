@@ -16,7 +16,7 @@ import lombok.experimental.UtilityClass;
 public class SquadXmlRenderer {
 
     private static final String NOT_AVAILABLE = "N/A";
-    private static final String TTT_TAG = "[TTT]";
+    private static final String TTT_TAG_PREFIX = "[TTT] ";
 
     public String render(SquadXml squadXml) {
         StringWriter output = new StringWriter();
@@ -33,46 +33,10 @@ public class SquadXmlRenderer {
             writeElement(writer, "picture", squadXml.picture());
             writeElement(writer, "title", squadXml.title());
             for (User member : squadXml.members()) {
-                writer.writeStartElement("member");
-                writer.writeAttribute("id",
-                    Optional.ofNullable(member.steamId())
-                        .orElse(NOT_AVAILABLE));
-                writer.writeAttribute("nick",
-                    Optional.ofNullable(member.arma3Name())
-                        .orElse(member.name()));
-                writeElement(writer,
-                    "name",
-                    Optional.ofNullable(member.arma3Name())
-                        .orElse(member.name()));
-                writeElement(writer, "email", NOT_AVAILABLE);
-                writeElement(writer, "icq", NOT_AVAILABLE);
-                writeElement(writer,
-                    "remark",
-                    Optional.ofNullable(member.rank())
-                        .map(Role::name)
-                        .orElse(NOT_AVAILABLE));
-                writer.writeEndElement();
+                writeMember(writer, member, "");
             }
             for (User member : squadXml.members()) {
-                writer.writeStartElement("member");
-                writer.writeAttribute("id",
-                    Optional.ofNullable(member.steamId())
-                        .orElse(NOT_AVAILABLE));
-                writer.writeAttribute("nick",
-                    TTT_TAG + " " + Optional.ofNullable(member.arma3Name())
-                        .orElse(member.name()));
-                writeElement(writer,
-                    "name",
-                    TTT_TAG + " " + Optional.ofNullable(member.arma3Name())
-                        .orElse(member.name()));
-                writeElement(writer, "email", NOT_AVAILABLE);
-                writeElement(writer, "icq", NOT_AVAILABLE);
-                writeElement(writer,
-                    "remark",
-                    Optional.ofNullable(member.rank())
-                        .map(Role::name)
-                        .orElse(NOT_AVAILABLE));
-                writer.writeEndElement();
+                writeMember(writer, member, TTT_TAG_PREFIX);
             }
             writer.writeEndElement();
             writer.writeEndDocument();
@@ -81,6 +45,28 @@ public class SquadXmlRenderer {
         } catch (XMLStreamException exception) {
             throw new IllegalStateException("Unable to generate squad XML", exception);
         }
+    }
+
+    private void writeMember(XMLStreamWriter writer, User member, String prefix) throws XMLStreamException {
+        writer.writeStartElement("member");
+        writer.writeAttribute("id",
+            Optional.ofNullable(member.steamId())
+                .orElse(NOT_AVAILABLE));
+        writer.writeAttribute("nick",
+            prefix + Optional.ofNullable(member.arma3Name())
+                .orElse(member.name()));
+        writeElement(writer,
+            "name",
+            prefix + Optional.ofNullable(member.arma3Name())
+                .orElse(member.name()));
+        writeElement(writer, "email", NOT_AVAILABLE);
+        writeElement(writer, "icq", NOT_AVAILABLE);
+        writeElement(writer,
+            "remark",
+            Optional.ofNullable(member.rank())
+                .map(Role::name)
+                .orElse(NOT_AVAILABLE));
+        writer.writeEndElement();
     }
 
     private void writeElement(XMLStreamWriter writer, String name, String value) throws XMLStreamException {
