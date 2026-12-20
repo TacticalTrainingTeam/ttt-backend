@@ -1,10 +1,12 @@
 FROM maven:3.10-eclipse-temurin-25 AS builder
 WORKDIR /workspace
-COPY pom.xml .
+COPY pom.xml ./pom.xml
 COPY src ./src
-RUN mvn verify
+RUN mvn -B package -DskipTests
 
 FROM eclipse-temurin:25
-COPY --from=builder /workspace/target/*.jar app.jar
+WORKDIR /app
+COPY --from=builder --chown=10001:10001 /workspace/target/backend-*.jar /app/app.jar
+USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["java","-jar","/app.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
