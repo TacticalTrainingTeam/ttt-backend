@@ -43,3 +43,11 @@ springdoc:
         name: API v1
       - url: /contracts/squadxml.openapi.yaml
         name: SquadXML
+
+ttt:
+  cors:
+    allowed-origin-patterns:
+      - http://localhost:4200
+      - https://tacticalteam.de
+      - https://*.tacticalteam.de
+
