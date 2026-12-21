@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Themis – Q1 2015">
+  <title>Kampagne Themis – Q1 2015</title>
+  <defs>
+    <linearGradient id="r-kampagne-themis-i-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-themis-i-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-themis-i-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="14.4" height="40" fill="#d6b700"></rect>
+    <rect x="17.4" y="3" width="3.6" height="40" fill="#3f52b4"></rect>
+    <rect x="21" y="3" width="28.8" height="40" fill="#dde2e8"></rect>
+    <rect x="49.8" y="3" width="3.6" height="40" fill="#3f52b4"></rect>
+    <rect x="53.4" y="3" width="61.2" height="40" fill="#d6b700"></rect>
+    <rect x="114.6" y="3" width="3.6" height="40" fill="#3f52b4"></rect>
+    <rect x="118.2" y="3" width="28.8" height="40" fill="#dde2e8"></rect>
+    <rect x="147" y="3" width="3.6" height="40" fill="#3f52b4"></rect>
+    <rect x="150.6" y="3" width="14.4" height="40" fill="#d6b700"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-themis-i-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Kalter Entzug – Q4 2015">
+  <title>Kampagne Kalter Entzug – Q4 2015</title>
+  <defs>
+    <linearGradient id="r-kampagne-entzug-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-entzug-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-entzug-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="27.61" height="40" fill="#d6b700"></rect>
+    <rect x="30.61" y="3" width="16.57" height="40" fill="#dbdbd7"></rect>
+    <rect x="47.18" y="3" width="73.64" height="40" fill="#27429d"></rect>
+    <rect x="120.82" y="3" width="16.57" height="40" fill="#dbdbd7"></rect>
+    <rect x="137.39" y="3" width="27.61" height="40" fill="#d6b700"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-entzug-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+</svg>

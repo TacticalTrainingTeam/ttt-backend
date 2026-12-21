@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Phönix – Q2 2016">
+  <title>Kampagne Phönix – Q2 2016</title>
+  <defs>
+    <linearGradient id="r-kampagne-phoenix-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-phoenix-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-phoenix-device" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeaa6"></stop><stop offset="0.5" stop-color="#e8c052"></stop><stop offset="1" stop-color="#b88a2c"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-phoenix-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="33.14" height="40" fill="#449d32"></rect>
+    <rect x="36.14" y="3" width="11.05" height="40" fill="#dbdbd7"></rect>
+    <rect x="47.18" y="3" width="73.64" height="40" fill="#f32f17"></rect>
+    <rect x="120.82" y="3" width="11.05" height="40" fill="#dbdbd7"></rect>
+    <rect x="131.86" y="3" width="33.14" height="40" fill="#449d32"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-phoenix-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+  <path d="M84 7 L87.97 19.22 L100.82 19.22 L90.43 26.78 L94.4 39 L84 31.45 L73.6 39 L77.57 26.78 L67.18 19.22 L80.03 19.22 Z" fill="url(#r-kampagne-phoenix-device)"></path>
+</svg>

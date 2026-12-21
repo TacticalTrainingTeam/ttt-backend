@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Kotirintama – Q2 2022">
+  <title>Kampagne Kotirintama – Q2 2022</title>
+  <defs>
+    <linearGradient id="r-kampagne-kotirintama-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-kotirintama-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-kotirintama-device" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeaa6"></stop><stop offset="0.5" stop-color="#e8c052"></stop><stop offset="1" stop-color="#b88a2c"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-kotirintama-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="72.72" height="40" fill="#f8f8f6"></rect>
+    <rect x="75.72" y="3" width="16.57" height="40" fill="#0046fe"></rect>
+    <rect x="92.28" y="3" width="72.72" height="40" fill="#f8f8f6"></rect>
+    <rect x="3" y="14.72" width="162" height="16.57" fill="#0046fe"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-kotirintama-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+  <circle cx="84" cy="23" r="11.72" fill="url(#r-kampagne-kotirintama-device)"></circle>
+</svg>

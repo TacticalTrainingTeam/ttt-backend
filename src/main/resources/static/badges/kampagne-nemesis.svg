@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Nemesis – Q4 2020">
+  <title>Kampagne Nemesis – Q4 2020</title>
+  <defs>
+    <linearGradient id="r-kampagne-nemesis-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-nemesis-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-nemesis-device" x1="0" y1="3030" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d42a43"></stop><stop offset="0.5" stop-color="#b4112f"></stop><stop offset="1" stop-color="#86102a"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-nemesis-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="11.05" height="40" fill="#af9e8c"></rect>
+    <rect x="14.05" y="3" width="7.36" height="40" fill="#e01227"></rect>
+    <rect x="21.41" y="3" width="36.82" height="40" fill="#af9e8c"></rect>
+    <rect x="58.23" y="3" width="51.55" height="40" fill="#121010"></rect>
+    <rect x="109.77" y="3" width="36.82" height="40" fill="#af9e8c"></rect>
+    <rect x="146.59" y="3" width="7.36" height="40" fill="#e01227"></rect>
+    <rect x="153.95" y="3" width="11.05" height="40" fill="#af9e8c"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-nemesis-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+  <g transform="matrix(0.01107 0 0 -0.01107 67.99832 40.05369)" fill="url(#r-kampagne-nemesis-device)">
+    <path d="M1370 3023 c-95 -13 -170 -27 -181 -34 -11 -6 -8 -36 15 -156 46 -246 57 -313 54 -331 -2 -9 -46 84 -97 208 -52 124 -98 229 -103 235 -11 13 -86 -14 -213 -75 -156 -76 -152 -52 -40 -224 53 -81 99 -155 102 -164 3 -9 -58 46 -135 122 l-141 140 -38 -27 c-21 -15 -54 -40 -72 -56 -42 -34 -49 -19 97 -187 114 -131 135 -161 107 -150 -10 4 -86 55 -168 113 -119 85 -153 104 -166 96 -45 -28 -210 -255 -236 -323 -4 -12 15 -25 77 -53 46 -21 94 -46 108 -57 l25 -20 -95 6 c-125 8 -170 -6 -187 -57 -58 -178 -56 -542 3 -586 20 -14 79 -33 106 -33 36 0 26 -20 -28 -50 -30 -18 -53 -37 -51 -44 138 -335 166 -475 167 -831 l1 -200 140 144 c334 344 396 498 339 846 -27 164 -27 336 1 435 31 113 74 186 159 270 89 89 172 139 300 182 92 31 100 32 270 33 154 0 184 -3 252 -23 153 -45 280 -117 368 -206 24 -25 47 -46 51 -46 4 0 10 17 14 37 23 124 141 223 342 287 81 25 291 76 326 79 9 1 17 3 17 5 0 9 -101 136 -149 187 l-53 56 -153 -61 c-220 -87 -223 -83 -43 50 l119 88 -86 64 c-94 69 -236 153 -313 185 l-50 21 -91 -136 c-50 -76 -91 -129 -91 -120 0 9 18 75 40 147 22 71 40 134 40 140 0 11 -185 56 -290 70 -70 9 -314 12 -370 4z"></path>
+    <path d="M1335 2156 c-222 -44 -414 -177 -501 -348 -59 -117 -71 -273 -39 -503 21 -146 23 -311 6 -385 -19 -80 -62 -164 -136 -269 -36 -51 -65 -94 -65 -96 0 -12 207 78 312 136 186 103 212 112 347 113 l114 1 22 -65 c136 -400 449 -621 982 -691 51 -7 95 -10 98 -7 7 6 -151 857 -165 894 -9 23 3 19 -324 115 -199 59 -256 89 -293 154 -30 52 -30 75 0 75 33 0 576 -106 609 -119 35 -13 49 -42 88 -176 17 -61 40 -140 51 -177 l20 -68 39 0 c22 0 40 2 40 4 0 2 -36 89 -80 192 -66 156 -78 191 -66 199 12 9 9 32 -15 150 -70 341 -157 526 -316 675 -88 82 -212 148 -338 181 -103 26 -293 34 -390 15z"></path>
+  </g>
+</svg>

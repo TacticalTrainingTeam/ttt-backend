@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Justitia – Q4 2018">
+  <title>Kampagne Justitia – Q4 2018</title>
+  <defs>
+    <linearGradient id="r-kampagne-justitia-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-justitia-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-justitia-device" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#c7cbee"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-justitia-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="27.61" height="40" fill="#292caf"></rect>
+    <rect x="30.61" y="3" width="9.2" height="40" fill="#f2f1f6"></rect>
+    <rect x="39.82" y="3" width="88.36" height="40" fill="#292caf"></rect>
+    <rect x="128.18" y="3" width="9.2" height="40" fill="#f2f1f6"></rect>
+    <rect x="137.39" y="3" width="27.61" height="40" fill="#292caf"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-justitia-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+  <g transform="translate(64 7) scale(0.4)" fill="url(#r-kampagne-justitia-device)">
+    <path d="M30 80 L70 80 L62 72 L38 72 Z"></path>
+    <rect x="47.5" y="12" width="5" height="62"></rect>
+    <circle cx="50" cy="8" r="5"></circle>
+    <line x1="12" y1="27" x2="88" y2="9" stroke-width="5" stroke="url(#r-kampagne-justitia-device)" stroke-linecap="round"></line>
+    <path d="M2 58 L12 27 L22 58 M78 40 L88 9 L98 40" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke="url(#r-kampagne-justitia-device)" stroke-linecap="round"></path>
+    <path d="M0 58 H24 A12 9 0 0 1 0 58 Z"></path>
+    <path d="M76 40 H100 A12 9 0 0 1 76 40 Z"></path>
+  </g>
+</svg>

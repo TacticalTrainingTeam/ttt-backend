@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Solomon – Q4 2017">
+  <title>Kampagne Solomon – Q4 2017</title>
+  <defs>
+    <linearGradient id="r-kampagne-solomon-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-solomon-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-solomon-device" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeaa6"></stop><stop offset="0.5" stop-color="#e8c052"></stop><stop offset="1" stop-color="#b88a2c"></stop>
+    </linearGradient>
+    <g id="r-kampagne-solomon-sword" fill="url(#r-kampagne-solomon-device)">
+      <path d="M0 -24.5 L2.1 -19.5 L2.1 12.5 L-2.1 12.5 L-2.1 -19.5 Z"></path>
+      <rect x="-7" y="12.5" width="14" height="3.2" rx="1.2"></rect>
+      <rect x="-1.6" y="15.7" width="3.2" height="5.6"></rect>
+      <circle cx="0" cy="22.6" r="2.3"></circle>
+    </g>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-solomon-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="40.5" height="40" fill="#f7801f"></rect>
+    <rect x="43.5" y="3" width="7.36" height="40" fill="#dbdbd7"></rect>
+    <rect x="50.86" y="3" width="66.27" height="40" fill="#121010"></rect>
+    <rect x="117.14" y="3" width="7.36" height="40" fill="#dbdbd7"></rect>
+    <rect x="124.5" y="3" width="40.5" height="40" fill="#8c11af"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-solomon-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+  <use href="#r-kampagne-solomon-sword" transform="translate(84 23) rotate(-43)"></use>
+  <use href="#r-kampagne-solomon-sword" transform="translate(84 23) rotate(43)"></use>
+</svg>

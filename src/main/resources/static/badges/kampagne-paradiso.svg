@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Paradiso – Q4 2013">
+  <title>Kampagne Paradiso – Q4 2013</title>
+  <defs>
+    <linearGradient id="r-kampagne-paradiso-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-paradiso-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-paradiso-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="52.2" height="40" fill="#1d2dba"></rect>
+    <rect x="55.2" y="3" width="57.6" height="40" fill="#dde2e8"></rect>
+    <rect x="112.8" y="3" width="52.2" height="40" fill="#1d2dba"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-paradiso-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+</svg>

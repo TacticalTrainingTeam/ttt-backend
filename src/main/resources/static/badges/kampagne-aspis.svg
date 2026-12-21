@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 46" width="168" height="46" role="img" aria-label="Kampagne Aspis – Q2 2014">
+  <title>Kampagne Aspis – Q2 2014</title>
+  <defs>
+    <linearGradient id="r-kampagne-aspis-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c18a"></stop><stop offset="0.42" stop-color="#a8874f"></stop><stop offset="1" stop-color="#4a3418"></stop>
+    </linearGradient>
+    <linearGradient id="r-kampagne-aspis-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="46" fill="url(#r-kampagne-aspis-frame)"></rect>
+  <g>
+    <rect x="3" y="3" width="23.93" height="40" fill="#cd272a"></rect>
+    <rect x="26.93" y="3" width="38.66" height="40" fill="#e4dad7"></rect>
+    <rect x="65.59" y="3" width="36.82" height="40" fill="#cd272a"></rect>
+    <rect x="102.41" y="3" width="38.66" height="40" fill="#e4dad7"></rect>
+    <rect x="141.07" y="3" width="23.93" height="40" fill="#cd272a"></rect>
+  </g>
+  <rect x="3" y="3" width="162" height="40" fill="url(#r-kampagne-aspis-sheen)"></rect>
+  <rect x="3.5" y="3.5" width="161" height="39" fill="none" stroke="#000000" stroke-opacity="0.45"></rect>
+</svg>
