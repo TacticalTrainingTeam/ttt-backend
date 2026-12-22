@@ -27,6 +27,10 @@ spring:
         base-url: ${AUTHENTIK_BASE_URL}
         default-header:
           Authorization: Bearer ${AUTHENTIK_API_TOKEN}
+      slotbot:
+        base-url: ${SLOTBOT_BASE_URL}
+        default-header:
+          slotbot-auth-token: ${SLOTBOT_API_TOKEN}
 
 management:
   server:

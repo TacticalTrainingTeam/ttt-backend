@@ -1,0 +1,1022 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Slotbot API",
+    "description": "API für den Slotbot",
+    "contact": {
+      "name": "Alf",
+      "email": "slotbot-api@webalf.de"
+    },
+    "license": {
+      "name": "GNU Affero General Public License v3.0",
+      "url": "https://github.com/Alf-Melmac/slotbotServer/blob/master/LICENSE"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://slotbot.de/backend/slotbot/api/v1",
+      "description": "Generated server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Events",
+      "description": "Everything related to events"
+    },
+    {
+      "name": "Slots",
+      "description": "Everything related to slots in events"
+    },
+    {
+      "name": "Status",
+      "description": "Server Status"
+    },
+    {
+      "name": "Unstable",
+      "description": "Unstable API"
+    }
+  ],
+  "paths": {
+    "/events": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "All events between two dates",
+        "description": "Search for events in a specific time frame of up to 30 days.",
+        "operationId": "getEvents",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Starting with the date in UTC including the date",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Starting with the date in UTC including the date"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "description": "Ending with the date in UTC including the date",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Ending with the date in UTC including the date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EventApiIdDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters provided",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "examples": {
+                  "Request exceeds maximum of 30 days": {
+                    "description": "Request exceeds maximum of 30 days",
+                    "value": {
+                      "errorMessage": "Request exceeds maximum of 30 days. You have entered 42.",
+                      "requestedURI": "/backend/slotbot/api/v1/events"
+                    }
+                  },
+                  "Invalid format": {
+                    "description": "Invalid format",
+                    "value": {
+                      "errorMessage": "Failed to convert 'end' with value: 'not-a-date'",
+                      "requestedURI": "/backend/slotbot/api/v1/events"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_READ_PUBLIC)": []
+          },
+          {
+            "API Auth Token (ROLE_READ)": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Create an event",
+        "operationId": "postEvent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventApiDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventApiIdDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters provided",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "examples": {
+                  "Missing required field or invalid pattern": {
+                    "description": "Missing required field or invalid pattern",
+                    "value": {
+                      "errorMessage": "creator is invalid. Missing mandatory field?",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234"
+                    }
+                  },
+                  "Missing required fields or invalid patterns": {
+                    "description": "Missing required fields or invalid patterns",
+                    "value": {
+                      "errorMessage": "eventType, creator are invalid. Missing mandatory fields?",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234"
+                    }
+                  },
+                  "Duplicated slot number": {
+                    "description": "Duplicated slot number",
+                    "value": {
+                      "errorMessage": "Slotnummern müssen innerhalb eines Events eindeutig sein.",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234"
+                    }
+                  },
+                  "Too many detail fields": {
+                    "description": "Too many detail fields",
+                    "value": {
+                      "errorMessage": "Es dürfen nur 22 Detailfelder angegeben werden.",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_WRITE)": []
+          }
+        ]
+      }
+    },
+    "/events/{id}/slot/{slotNumber}": {
+      "post": {
+        "tags": [
+          "Slots"
+        ],
+        "summary": "Slot or unslot a user in an event",
+        "operationId": "postSlot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "slotNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string",
+                "format": "discord-snowflake",
+                "description": "Slot this user or, if empty, unslot this slot."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventApiIdDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters provided",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "examples": {
+                  "Already slotted on this slot": {
+                    "description": "Already slotted on this slot",
+                    "value": {
+                      "errorMessage": "Die Person ist bereits auf diesem Slot",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1"
+                    }
+                  },
+                  "Slot is not empty": {
+                    "description": "Slot is not empty",
+                    "value": {
+                      "errorMessage": "Auf dem Slot befindet sich eine andere Person",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1"
+                    }
+                  },
+                  "Slot reserved for group to which user does not belong": {
+                    "description": "Slot reserved for group to which user does not belong",
+                    "value": {
+                      "errorMessage": "Dieser Slot ist für Mitglieder einer anderen Gruppe reserviert",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1"
+                    }
+                  },
+                  "Invalid user id - EN": {
+                    "description": "Invalid user id - EN",
+                    "value": {
+                      "errorMessage": "User id is not a valid discord id",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1"
+                    }
+                  },
+                  "Invalid user id - DE": {
+                    "description": "Invalid user id - DE",
+                    "value": {
+                      "errorMessage": "User id ist keine gültige Discord-ID",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1"
+                    }
+                  },
+                  "Unslot empty slot": {
+                    "description": "Unslot empty slot",
+                    "value": {
+                      "errorMessage": "Einen leeren Slot brauchst du nicht ausslotten",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "example": "{\n    \"errorMessage\": \"Resource not found\",\n    \"requestedURI\": \"/backend/slotbot/api/v1/events/123/slot/123\"\n}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_WRITE)": []
+          }
+        ]
+      }
+    },
+    "/events/{id}/slot/{slotNumber}/block": {
+      "post": {
+        "tags": [
+          "Slots"
+        ],
+        "summary": "Block a slot in an event",
+        "description": "Blocks a slot from being slotted. If a block already exists, it can be used to overwrite the displayed text. If none is specified, the default is \"Gesperrt\".",
+        "operationId": "postBlockSlot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "slotNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string",
+                "maxLength": 80
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventApiIdDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters provided",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "examples": {
+                  "Slot occupied by a user": {
+                    "description": "Slot occupied by a user",
+                    "value": {
+                      "errorMessage": "Der Slot ist belegt, die Person muss zuerst ausgeslottet werden.",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1/block"
+                    }
+                  },
+                  "No blocking allowed in reserve": {
+                    "description": "No blocking allowed in reserve",
+                    "value": {
+                      "errorMessage": "In der Reserve kann kein Slot blockiert werden.",
+                      "requestedURI": "/backend/slotbot/api/v1/events/1234/slot/1/block"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "example": "{\n    \"errorMessage\": \"Resource not found\",\n    \"requestedURI\": \"/backend/slotbot/api/v1/events/123/slot/123/block\"\n}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_WRITE)": []
+          }
+        ]
+      }
+    },
+    "/unstable/events/view/{id}": {
+      "get": {
+        "tags": [
+          "Unstable"
+        ],
+        "operationId": "getEventView",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventApiViewDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_READ_PUBLIC)": []
+          }
+        ]
+      }
+    },
+    "/status": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Ping",
+        "description": "Check if the server is responsive.",
+        "operationId": "ping",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/events/{id}": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "operationId": "getEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventApiIdDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "example": "{\n    \"errorMessage\": \"Resource not found\",\n    \"requestedURI\": \"/backend/slotbot/api/v1/events/123\"\n}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_READ_PUBLIC)": []
+          },
+          {
+            "API Auth Token (ROLE_READ)": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Events"
+        ],
+        "operationId": "deleteEvent",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                },
+                "example": "{\n    \"errorMessage\": \"Resource not found\",\n    \"requestedURI\": \"/backend/slotbot/api/v1/events/123\"\n}"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "API Auth Token (ROLE_ADMIN)": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ExceptionResponse": {
+        "type": "object",
+        "properties": {
+          "errorMessage": {
+            "type": "string"
+          },
+          "requestedURI": {
+            "type": "string"
+          }
+        }
+      },
+      "EventApiDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time-local",
+            "example": "2023-06-14T19:00"
+          },
+          "creator": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventTypeApiDto"
+          },
+          "description": {
+            "type": "string"
+          },
+          "missionType": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "missionLength": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "pictureUrl": {
+            "type": "string",
+            "example": "https://example.net/example.png",
+            "maxLength": 1666,
+            "minLength": 0,
+            "pattern": "|\\s*(https?|attachment)://\\S+\\s*"
+          },
+          "reserveParticipating": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean",
+            "default": false,
+            "description": "Allows everyone interested to see the event in the calendar."
+          },
+          "shareable": {
+            "type": "boolean",
+            "default": false,
+            "description": "Allows other groups to add this event ot their calendar and add participants through it."
+          },
+          "details": {
+            "type": "array",
+            "description": "Up to 22 additional details about an event.",
+            "items": {
+              "$ref": "#/components/schemas/MinimalEventFieldDto"
+            }
+          },
+          "squadList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SquadApiDto"
+            }
+          }
+        },
+        "required": [
+          "creator",
+          "dateTime",
+          "eventType",
+          "name"
+        ]
+      },
+      "EventTypeApiDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "color": {
+            "type": "string",
+            "format": "hex-color",
+            "maxLength": 7,
+            "minLength": 7,
+            "pattern": "^#([a-f0-9]{6})$"
+          }
+        },
+        "required": [
+          "color",
+          "name"
+        ]
+      },
+      "MinimalEventFieldDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 0
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "text",
+          "title"
+        ]
+      },
+      "SlotApiDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reservedForGuildId": {
+            "type": "string",
+            "format": "discord-snowflake",
+            "description": "Reservation of a slot. If the squad is already reserved, this value is inherited unless overwritten here."
+          },
+          "userId": {
+            "type": "string",
+            "format": "discord-snowflake"
+          },
+          "replacementText": {
+            "type": "string",
+            "description": "Text to be displayed instead of a user. Only works if `userId` is set to `11111` at the same time.",
+            "maxLength": 80,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "SquadApiDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "reservedForGuildId": {
+            "type": "string",
+            "format": "discord-snowflake"
+          },
+          "slotList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlotApiDto"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "EventApiIdDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time-local",
+            "example": "2023-06-14T19:00"
+          },
+          "creator": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventTypeApiDto"
+          },
+          "description": {
+            "type": "string"
+          },
+          "missionType": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "missionLength": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "pictureUrl": {
+            "type": "string",
+            "example": "https://example.net/example.png",
+            "maxLength": 1666,
+            "minLength": 0,
+            "pattern": "|\\s*(https?|attachment)://\\S+\\s*"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MinimalEventFieldIdDto"
+            },
+            "maxItems": 22,
+            "minItems": 0
+          },
+          "reserveParticipating": {
+            "type": "boolean"
+          },
+          "squadList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SquadApiIdDto"
+            }
+          }
+        },
+        "required": [
+          "creator",
+          "dateTime",
+          "eventType",
+          "name"
+        ]
+      },
+      "MinimalEventFieldIdDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 0
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "text",
+          "title"
+        ]
+      },
+      "SlotApiIdDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reservedForGuildId": {
+            "type": "string",
+            "format": "discord-snowflake",
+            "description": "Reservation of a slot. If the squad is already reserved, this value is inherited unless overwritten here."
+          },
+          "userId": {
+            "type": "string",
+            "format": "discord-snowflake"
+          },
+          "replacementText": {
+            "type": "string",
+            "description": "Text to be displayed instead of a user. Only works if `userId` is set to `11111` at the same time.",
+            "maxLength": 80,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "SquadApiIdDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "reservedForGuildId": {
+            "type": "string",
+            "format": "discord-snowflake"
+          },
+          "slotList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlotApiIdDto"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "EventApiViewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time-local"
+          },
+          "squadList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SquadApiViewDto"
+            }
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "dateTime",
+          "name",
+          "url"
+        ]
+      },
+      "SlotApiViewDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserNameDto"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "SquadApiViewDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "slotList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlotApiViewDto"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UserNameDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "steamId64": {
+            "type": "string"
+          },
+          "externalCalendarIntegrationActive": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "API Auth Token (ROLE_READ_PUBLIC)": {
+        "type": "apiKey",
+        "name": "slotbot-auth-token",
+        "in": "header"
+      },
+      "API Auth Token (ROLE_READ)": {
+        "type": "apiKey",
+        "name": "slotbot-auth-token",
+        "in": "header"
+      },
+      "API Auth Token (ROLE_WRITE)": {
+        "type": "apiKey",
+        "name": "slotbot-auth-token",
+        "in": "header"
+      },
+      "API Auth Token (ROLE_ADMIN)": {
+        "type": "apiKey",
+        "name": "slotbot-auth-token",
+        "in": "header"
+      }
+    }
+  }
+}

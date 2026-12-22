@@ -5,9 +5,8 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.stereotype.Component;
-
 import de.tacticalteam.backend.adapter.out.persistence.jpa.UserRepository;
-import de.tacticalteam.backend.adapter.out.persistence.jpa.mapping.UserMapper;
+import de.tacticalteam.backend.adapter.out.persistence.jpa.mapping.UserJpaMapper;
 import de.tacticalteam.backend.domain.model.user.User;
 import de.tacticalteam.backend.domain.port.out.UserPersistenceOutPort;
 import lombok.RequiredArgsConstructor;
@@ -17,13 +16,13 @@ import lombok.RequiredArgsConstructor;
 public class UserPersistenceAdapter implements UserPersistenceOutPort {
 
     private final UserRepository userRepository;
-    private final UserMapper userMapper;
+    private final UserJpaMapper userJpaMapper;
 
     @Override
     public List<User> getUsers(boolean includeUsersWithoutRoles) {
         return includeUsersWithoutRoles ?
-            userMapper.toDomain(userRepository.findAll()) :
-            userMapper.toDomain(userRepository.findAllByRolesNotEmpty());
+            userJpaMapper.toDomain(userRepository.findAll()) :
+            userJpaMapper.toDomain(userRepository.findAllByRolesNotEmpty());
     }
 
     @Override

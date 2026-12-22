@@ -29,6 +29,21 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/User"
+  /events/upcoming:
+    get:
+      tags:
+        - "events"
+      operationId: "getUpcomingEvents"
+      description: "Retrieve a list of upcoming events"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Event"
 components:
   schemas:
     Role:
@@ -152,3 +167,23 @@ components:
         memberSince:
           type: "string"
           format: "date"
+    Event:
+      type: "object"
+      properties:
+        slotbotId:
+          type: "integer"
+          format: "int64"
+        name:
+          type: "string"
+        tags:
+          type: "array"
+          items:
+            type: "string"
+        startsAt:
+          type: "string"
+          format: "date-time"
+        type:
+          type: "string"
+        url:
+          type: "string"
+          format: "uri"

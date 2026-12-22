@@ -3,12 +3,11 @@ package de.tacticalteam.backend.adapter.out.persistence.jpa.mapping;
 import java.util.List;
 
 import org.mapstruct.Mapper;
-
 import de.tacticalteam.backend.adapter.out.persistence.jpa.entities.UserEntity;
 import de.tacticalteam.backend.domain.model.user.User;
 
-@Mapper(uses = {BadgeMapper.class, RoleMapper.class})
-public interface UserMapper {
+@Mapper(uses = {BadgeJpaMapper.class, RoleJpaMapper.class})
+public interface UserJpaMapper {
 
     UserEntity toEntity(User user);
 
