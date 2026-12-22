@@ -6,6 +6,7 @@ import de.tacticalteam.backend.domain.port.out.EventOutPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -16,6 +17,10 @@ public class EventService implements EventInPort {
 
     @Override
     public List<Event> getUpcomingEvents() {
-        return eventOutPort.getUpcomingEvents();
+        // Slotbot returns them unsorted
+        return eventOutPort.getUpcomingEvents()
+            .stream()
+            .sorted(Comparator.comparing(Event::startsAt))
+            .toList();
     }
 }
