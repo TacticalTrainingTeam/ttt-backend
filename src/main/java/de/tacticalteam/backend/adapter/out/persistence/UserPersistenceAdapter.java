@@ -28,7 +28,7 @@ public class UserPersistenceAdapter implements UserPersistenceOutPort {
     @Override
     public void updateUsersPartially(Map<User, List<UUID>> usersAndRoleIds) {
         usersAndRoleIds.forEach((user, roleIds) -> {
-            userRepository.upsertPartialUser(user.id(), user.name(), user.avatarUrl(), user.steamId(), user.arma3Name());
+            userRepository.upsertPartialUser(user.id(), user.name(), user.avatarUrl(), user.steamId(), user.arma3Name(), user.memberSince());
             userRepository.deleteRolesOfUser(user.id());
             if (!roleIds.isEmpty()) {
                 userRepository.insertUserRoles(user.id(), roleIds);
