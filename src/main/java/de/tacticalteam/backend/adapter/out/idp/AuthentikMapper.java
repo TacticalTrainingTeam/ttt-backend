@@ -1,5 +1,6 @@
 package de.tacticalteam.backend.adapter.out.idp;
 
+import java.time.LocalDate;
 import java.util.Map;
 import java.util.Optional;
 
@@ -22,7 +23,7 @@ abstract class AuthentikMapper {
     @Mapping(target = "arma3Name", source = "userDto", qualifiedByName = "mapArma3Name")
     @Mapping(target = "roles", ignore = true)
     @Mapping(target = "badges", ignore = true)
-    @Mapping(target = "memberSince", ignore = true)
+    @Mapping(target = "memberSince", source = "userDto", qualifiedByName = "mapMemberSince")
     abstract User toDomain(UserDto userDto, String steamId);
 
 
@@ -36,14 +37,25 @@ abstract class AuthentikMapper {
 
     @Named("mapArma3Name")
     String mapArma3Name(UserDto userDto) {
-        return Optional.ofNullable(userDto.attributes())
-            .map(attr -> attr.get("ttt"))
-            .map(attr -> attr instanceof Map<?, ?> map ? map.get("arma3name") : null)
-            .map(Object::toString)
-            .filter(s -> !s.isBlank())
+        return tttAttribute(userDto, "arma3name")
             .map(s -> s.replaceFirst(TTT_PREFIX_REGEX, "")
                 .trim())
             .orElse(null);
+    }
+
+    @Named("mapMemberSince")
+    LocalDate mapMemberSince(UserDto userDto) {
+        return tttAttribute(userDto, "memberSince")
+            .map(LocalDate::parse)
+            .orElse(null);
+    }
+
+    private static Optional<String> tttAttribute(UserDto userDto, String key) {
+        return Optional.ofNullable(userDto.attributes())
+            .map(attr -> attr.get("ttt"))
+            .map(attr -> attr instanceof Map<?, ?> map ? map.get(key) : null)
+            .map(Object::toString)
+            .filter(s -> !s.isBlank());
     }
 
 }
