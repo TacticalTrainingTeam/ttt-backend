@@ -1,7 +1,6 @@
 package de.tacticalteam.backend.adapter.out.idp;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Map;
 import java.util.Optional;
 
@@ -11,10 +10,8 @@ import org.mapstruct.Named;
 
 import de.tacticalteam.backend.adapter.out.idp.authentik.model.UserDto;
 import de.tacticalteam.backend.domain.model.user.User;
-import lombok.extern.slf4j.Slf4j;
 
 @Mapper
-@Slf4j
 abstract class AuthentikMapper {
 
     private static final String TTT_PREFIX_REGEX = "^\\[TTT]";
@@ -48,15 +45,9 @@ abstract class AuthentikMapper {
 
     @Named("mapMemberSince")
     LocalDate mapMemberSince(UserDto userDto) {
-        try {
-            return tttAttribute(userDto, "memberSince")
-                .map(s -> LocalDate.parse(s.trim()))
-                .orElse(null);
-        } catch (DateTimeParseException _) {
-            // A typo must not abort the synchronization of all users
-            log.warn("Ignoring invalid memberSince of user {}", userDto.uuid());
-            return null;
-        }
+        return tttAttribute(userDto, "memberSince")
+            .map(LocalDate::parse)
+            .orElse(null);
     }
 
     private static Optional<String> tttAttribute(UserDto userDto, String key) {
