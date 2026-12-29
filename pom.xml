@@ -30,7 +30,7 @@
 
     <properties>
         <java.version>25</java.version>
-        <openapi-generator-maven-plugin.version>7.28.0</openapi-generator-maven-plugin.version>
+        <openapi-generator-maven-plugin.version>7.29.0</openapi-generator-maven-plugin.version>
         <springdoc.version>3.3.0</springdoc.version>
         <jackson-databind-nullable.version>0.2.13</jackson-databind-nullable.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
